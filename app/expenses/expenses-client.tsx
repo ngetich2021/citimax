@@ -117,7 +117,7 @@ export function ExpensesClient() {
         <h2 className="text-3xl font-bold tracking-tight">Expense Management</h2>
         <div className="flex items-center space-x-2">
           <PermissionGuard permissions={["can_create_expenses", "can_manage_system", "can_manage_company"]}>
-            <Button onClick={() => setIsCreateModalOpen(true)} className="bg-[#E30040] hover:bg-[#C20036] text-white">
+            <Button onClick={() => setIsCreateModalOpen(true)} className="bg-primary hover:bg-primary/90 text-white">
               <Plus className="mr-2 h-4 w-4" /> Add Expense
             </Button>
           </PermissionGuard>
@@ -131,7 +131,7 @@ export function ExpensesClient() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Expenses</CardTitle>
-              <DollarSign className="h-4 w-4 text-[#E30040]" />
+              <DollarSign className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
               {loading ? (
@@ -146,7 +146,7 @@ export function ExpensesClient() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Pending Expenses</CardTitle>
-              <Calendar className="h-4 w-4 text-[#E30040]" />
+              <Calendar className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
               {loading ? (
@@ -161,7 +161,7 @@ export function ExpensesClient() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Approved Expenses</CardTitle>
-              <FileText className="h-4 w-4 text-[#E30040]" />
+              <FileText className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
               {loading ? (
@@ -214,7 +214,7 @@ export function ExpensesClient() {
               <Button
                 variant="default"
                 size="sm"
-                className="bg-[#E30040] hover:bg-[#E30040]/90"
+                className="bg-primary hover:bg-primary/90"
                 onClick={() => setIsBulkActionOpen(true)}
               >
                 {selectedExpenses.length} Selected
@@ -225,7 +225,7 @@ export function ExpensesClient() {
                 variant="outline"
                 size="sm"
                 onClick={() => setIsCreateModalOpen(true)}
-                className="border-[#E30040] text-[#E30040] hover:bg-[#E30040]/10"
+                className="border-primary text-primary hover:bg-primary/10"
               >
                 <Plus className="mr-2 h-4 w-4" /> Add Expense
               </Button>
@@ -283,7 +283,7 @@ export function ExpensesClient() {
               size="sm"
               onClick={() => setCurrentPage((old) => Math.max(old - 1, 1))}
               disabled={currentPage === 1}
-              className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+              className="border-gray-200 hover:bg-primary/10 hover:text-primary hover:border-primary"
             >
               Previous
             </Button>
@@ -295,7 +295,7 @@ export function ExpensesClient() {
               size="sm"
               onClick={() => setCurrentPage((old) => Math.min(old + 1, totalPages || 1))}
               disabled={currentPage === totalPages || totalPages === 0}
-              className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+              className="border-gray-200 hover:bg-primary/10 hover:text-primary hover:border-primary"
             >
               Next
             </Button>

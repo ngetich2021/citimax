@@ -79,7 +79,7 @@ export function ExpenseDetailsSheet({ expenseId, isOpen, onClose }: ExpenseDetai
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Amount</CardTitle>
-                  <DollarSign className="h-4 w-4 text-[#E30040]" />
+                  <DollarSign className="h-4 w-4 text-primary" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-lg font-bold">Ksh. {expense.amount?.toFixed(2) || "0.00"}</div>
@@ -89,7 +89,7 @@ export function ExpenseDetailsSheet({ expenseId, isOpen, onClose }: ExpenseDetai
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Category</CardTitle>
-                  <FileText className="h-4 w-4 text-[#E30040]" />
+                  <FileText className="h-4 w-4 text-primary" />
                 </CardHeader>
                 <CardContent>
                   <Badge className={getCategoryBadgeClass(expense.category)}>
@@ -101,7 +101,7 @@ export function ExpenseDetailsSheet({ expenseId, isOpen, onClose }: ExpenseDetai
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Date</CardTitle>
-                  <Calendar className="h-4 w-4 text-[#E30040]" />
+                  <Calendar className="h-4 w-4 text-primary" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-sm font-medium">
@@ -158,7 +158,7 @@ export function ExpenseDetailsSheet({ expenseId, isOpen, onClose }: ExpenseDetai
                           href={expense.receipt_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-blue-600 hover:underline"
+                          className="text-primary hover:underline"
                         >
                           View Receipt
                         </a>
@@ -195,7 +195,7 @@ export function ExpenseDetailsSheet({ expenseId, isOpen, onClose }: ExpenseDetai
             {/* Action Buttons */}
             <div className="flex justify-end space-x-2 pt-4">
               <Button variant="outline">Edit Expense</Button>
-              <Button className="bg-[#E30040] hover:bg-[#E30040]/90">Generate Report</Button>
+              <Button className="bg-primary hover:bg-primary/90">Generate Report</Button>
             </div>
           </div>
         ) : (

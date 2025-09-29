@@ -65,7 +65,7 @@ export function ExpenseDetailsSheet({ expenseId, isOpen, onClose }: ExpenseDetai
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Amount</CardTitle>
-                <DollarSign className="h-4 w-4 text-[#E30040]" />
+                <DollarSign className="h-4 w-4 text-primary" />
               </CardHeader>
               <CardContent>
                 {loading ? (
@@ -78,7 +78,7 @@ export function ExpenseDetailsSheet({ expenseId, isOpen, onClose }: ExpenseDetai
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Date</CardTitle>
-                <Calendar className="h-4 w-4 text-[#E30040]" />
+                <Calendar className="h-4 w-4 text-primary" />
               </CardHeader>
               <CardContent>
                 {loading ? (
@@ -93,7 +93,7 @@ export function ExpenseDetailsSheet({ expenseId, isOpen, onClose }: ExpenseDetai
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Status</CardTitle>
-                <FileText className="h-4 w-4 text-[#E30040]" />
+                <FileText className="h-4 w-4 text-primary" />
               </CardHeader>
               <CardContent>
                 {loading ? (
@@ -205,7 +205,7 @@ export function ExpenseDetailsSheet({ expenseId, isOpen, onClose }: ExpenseDetai
           <Button variant="outline" onClick={onClose}>
             Close
           </Button>
-          <Button className="bg-[#E30040] hover:bg-[#C20036] text-white">Edit Expense</Button>
+          <Button className="bg-primary hover:bg-[primary/90] text-white">Edit Expense</Button>
         </SheetFooter>
       </SheetContent>
     </Sheet>

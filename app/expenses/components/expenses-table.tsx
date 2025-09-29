@@ -220,7 +220,7 @@ export function ExpensesTable({
                         <AlertDialogTrigger asChild>
                           <DropdownMenuItem
                             onSelect={(e) => e.preventDefault()}
-                            className="flex items-center text-red-600"
+                            className="flex items-center text-primary"
                           >
                             <Trash2 className="mr-2 h-4 w-4" /> Delete
                           </DropdownMenuItem>

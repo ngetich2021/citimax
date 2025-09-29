@@ -706,7 +706,7 @@ export function CreateExpenseModal({
                       href={receiptUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline flex items-center gap-1"
+                      className="text-primary hover:underline flex items-center gap-1"
                     >
                       <FileText className="h-5 w-5" /> View PDF Receipt
                     </a>
@@ -722,7 +722,7 @@ export function CreateExpenseModal({
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="absolute top-1 right-1 text-red-500 hover:text-red-700"
+                    className="absolute top-1 right-1 text-primary hover:text-primary/70"
                     onClick={() => setReceiptUrl("")}
                     title="Remove Receipt"
                   >
@@ -738,7 +738,7 @@ export function CreateExpenseModal({
                       href={initialData.receipt_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline flex items-center gap-1"
+                      className="text-primary hover:underline flex items-center gap-1"
                     >
                       <FileText className="h-5 w-5" /> View PDF Receipt
                     </a>
@@ -754,7 +754,7 @@ export function CreateExpenseModal({
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="absolute top-1 right-1 text-red-500 hover:text-red-700"
+                    className="absolute top-1 right-1 text-primary hover:text-primary/70"
                     onClick={() => setReceiptUrl("")}
                     title="Remove Receipt"
                   >
@@ -777,7 +777,7 @@ export function CreateExpenseModal({
               <Button
                 type="submit"
                 disabled={saving || uploadingReceipt}
-                className="flex-1 bg-[#E30040] hover:bg-[#E30040]/90"
+                className="flex-1 bg-primary hover:bg-primary/90"
               >
                 {saving || uploadingReceipt ? (
                   <Spinner />

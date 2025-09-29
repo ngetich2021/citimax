@@ -66,7 +66,7 @@ export function ExpensesSummary() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Total Expenses</CardTitle>
-          <DollarSign className="h-4 w-4 text-[#E30040]" />
+          <DollarSign className="h-4 w-4 text-primary" />
         </CardHeader>
         <CardContent>
           {loading ? (
@@ -83,7 +83,7 @@ export function ExpensesSummary() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">This Month</CardTitle>
-          <Calendar className="h-4 w-4 text-[#E30040]" />
+          <Calendar className="h-4 w-4 text-primary" />
         </CardHeader>
         <CardContent>
           {loading ? (
@@ -100,7 +100,7 @@ export function ExpensesSummary() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Total Entries</CardTitle>
-          <TrendingUp className="h-4 w-4 text-[#E30040]" />
+          <TrendingUp className="h-4 w-4 text-primary" />
         </CardHeader>
         <CardContent>
           {loading ? (

@@ -222,7 +222,7 @@ export default function ExpenseDetailsPage() {
                 href={expense.receipt_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-600 hover:underline flex items-center gap-1"
+                className="text-primary hover:underline flex items-center gap-1"
               >
                 View Receipt <ExternalLink className="h-4 w-4" />
               </a>
