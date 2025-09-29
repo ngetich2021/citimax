@@ -1,0 +1,711 @@
+"use client"
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { ArrowLeft, Mail, MoreHorizontal, Phone, Printer, MapPin, ChevronRight, HelpCircle, Truck } from "lucide-react"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/component                        <div className="text-right">
+                          <div className="font-medium text-xs sm:text-sm">KES {parseFloat(invoice.total_amount).toFixed(2)}</div>
+                          <Badge
+                            variant="secondary"
+                            className={`text-xs sm:text-sm ${
+                              invoice.status === "paid"
+                                ? "bg-green-100 text-green-800"
+                                : "bg-yellow-100 text-yellow-800"
+                            }`}
+                          >
+                            {invoice.status}
+                          </Badge>
+                        </div>port { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { PaymentModal } from "./payment-modal"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet"
+import { DeliveryLocationModal } from "./delivery-location-modal"
+import { toast } from "@/components/ui/use-toast"
+import { getPayments, createPayment } from "@/lib/payments"
+import { fetchInvoices } from "@/lib/invoices"
+import { getLogistics, createLogistics, CreateLogisticsData, Logistics as ApiLogistics } from "@/lib/logistics"
+import { fetchOrderById, OrderDetail } from "@/lib/orders"
+import { DeliveryLocation as ApiDeliveryLocation } from "@/lib/delivery-locations"
+import { Customer, Product } from "@/app/sales/types"
+
+// API type definitions
+interface OrderItem {
+  id: string;
+  order_id: string;
+  product_id: string;
+  quantity: number;
+  unit_price: string;
+  total_price: string;
+  created_at: string;
+  updated_at: string;
+  company_id: string;
+  product: Product;
+}
+
+// Define the Invoice type based on the API response
+interface Invoice {
+  issued_date: string | number | Date
+  id: string;
+  order_id: string;
+  invoice_number: string;
+  total_amount: string;
+  status: string;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+  company_id: string;
+  customer_id: string;
+  due_date: string | null;
+  payments?: Payment[];
+}
+
+// Payment type to match the API format
+interface Payment {
+  id: string;
+  order_id: string;
+  payment_method: string;
+  transaction_id: string | null;
+  amount_paid: string;
+  status: string;
+  created_at: string;
+  payment_date: string | null;
+  customer_id: string;
+  company_id: string;
+}
+
+// Update delivery location type to match API format
+interface DeliveryLocation {
+  id: string;
+  customer_id: string;
+  house_number: string;
+  estate?: string;
+  street: string;
+  city: string;
+  state: string | null;
+  country: string;
+  postal_code: string | null;
+  is_default: boolean;
+  location_note: string | null;
+  created_at: string;
+  updated_at: string;
+  landmark?: string;
+  company_id: string;
+}
+
+// Using the imported ApiLogistics type to avoid naming conflicts
+type Logistics = ApiLogistics;
+
+interface OrderDetailsProps {
+  order: OrderDetail;
+}
+
+export function OrderDetails({ order }: OrderDetailsProps) {
+  const router = useRouter()
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false)
+  const [isDeliveryLocationModalOpen, setIsDeliveryLocationModalOpen] = useState(false)
+  const [totalPayments, setTotalPayments] = useState(0)
+  const [invoices, setInvoices] = useState<Invoice[]>([])
+  const [payments, setPayments] = useState<Payment[]>([])
+  const [deliveryLocations, setDeliveryLocations] = useState<DeliveryLocation[]>([])
+  const [deliveryAddress, setDeliveryAddress] = useState<string | null>(null)
+  const [logisticsData, setLogisticsData] = useState<Logistics | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+  const [hasError, setHasError] = useState(false)
+
+  // Ensure the order exists and has an id before rendering
+  useEffect(() => {
+    if (!order || !order.id) {
+      setHasError(true);
+      setIsLoading(false);
+      toast({
+        title: "Error",
+        description: "Invalid order data. Please try again or contact support.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+  }, [order]);
+
+  const getCurrentStatus = () => {
+    return logisticsData?.delivery_status || order?.status || "pending"
+  }
+
+  useEffect(() => {
+    const fetchData = async () => {
+      if (!order || !order.id) {
+        return;
+      }
+      
+      setIsLoading(true);
+      setHasError(false);
+      
+      try {
+        
+        // Fetch updated order details using the API
+        const updatedOrder = await fetchOrderById(order.id);
+        
+        // Fetch payments for this order
+        const paymentsData = await getPayments({ search: order.id });
+        
+        const orderPayments = paymentsData.filter(payment => payment.order_id === order.id);
+        const total = orderPayments.reduce((sum, payment) => sum + parseFloat(payment.amount_paid), 0) || 0;
+        setTotalPayments(total);
+        setPayments(orderPayments);
+
+        // Fetch invoices
+        const invoicesData = await fetchInvoices();
+        
+        const orderInvoices = invoicesData.filter((inv) => inv.order_id === order.id) || [];
+        setInvoices(orderInvoices);
+
+        // Set delivery locations from the updated order data
+        if (updatedOrder?.delivery_location) {
+          const deliveryLocation: DeliveryLocation = {
+            ...updatedOrder.delivery_location,
+            state: updatedOrder.delivery_location.estate || null,
+            postal_code: updatedOrder.delivery_location.postal_code || null
+          };
+          setDeliveryLocations([deliveryLocation]);
+        }
+
+        // Fetch logistics data for this order
+        const logisticsData = await getLogistics({ search: order.id });
+        
+        const orderLogistics = logisticsData.find(item => item.order_id === order.id);
+        setLogisticsData(orderLogistics || null);
+        
+        setIsLoading(false);
+      } catch (error) {
+        setHasError(true);
+        setIsLoading(false);
+        toast({
+          title: "Error",
+          description: "Failed to load some order details. Please try again.",
+          variant: "destructive",
+        });
+      }
+    };
+
+    if (order && order.id) {
+      fetchData();
+    } else {
+      setIsLoading(false);
+      setHasError(true);
+    }
+  }, [order?.id]);
+
+  // Calculate total paid from payments
+  const totalPaid = payments.reduce((sum, payment) => sum + parseFloat(payment.amount_paid), 0);
+  const paymentStatus =
+    totalPaid === 0
+      ? "Not Paid"
+      : totalPaid < parseFloat((order?.total_amount || "0").toString())
+        ? "Partially Paid"
+        : totalPaid === parseFloat((order?.total_amount || "0").toString())
+          ? "Paid"
+          : "Overpayment"
+
+  const badgeStyles = {
+    "Not Paid": "bg-red-100 text-red-800",
+    "Partially Paid": "bg-yellow-100 text-yellow-800",
+    Paid: "bg-green-100 text-green-800",
+    Overpayment: "bg-purple-100 text-purple-800",
+  }
+
+  const handleDispatchOrder = async () => {
+    setIsDeliveryLocationModalOpen(true)
+  }
+
+  const handleDeliveryLocationSelected = async (locationId: string) => {
+    try {
+      // Update the order with the new delivery location
+      const updatedOrder = await fetchOrderById(order.id);
+      
+      if (updatedOrder) {
+        toast({
+          title: "Success",
+          description: "Delivery location selected successfully.",
+        });
+      } else {
+        throw new Error("Failed to update order with delivery location");
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to update order status. Please try again.",
+        variant: "destructive",
+      });
+    }
+  }
+
+  const generateTrackingNumber = () => {
+    const prefix = "TRK"
+    const timestamp = Date.now().toString(36)
+    const random = Math.random().toString(36).substr(2, 5)
+    return `${prefix}-${timestamp}-${random}`.toUpperCase()
+  }
+
+  const handleDispatchInitiated = async (locationId: string, deliveryPersonId: string, deliveryMethod: string) => {
+    try {
+      // Get the selected delivery location from the order's available delivery locations
+      const locationData = deliveryLocations.find((loc) => loc.id === locationId);
+
+      if (!locationData) {
+        toast({
+          title: "Error",
+          description: "Failed to find delivery location. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Customer data is already available in the order
+      const customerData = order.customer;
+
+      if (!customerData) {
+        toast({
+          title: "Error",
+          description: "Failed to find customer details. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Generate tracking number
+      const trackingNumber = generateTrackingNumber();
+
+      // Create a full address string from the delivery location
+      const fullAddress = `${locationData.house_number} ${locationData.street}, ${
+        locationData.city
+      }, ${locationData.state || ""}, ${locationData.country} ${locationData.postal_code || ""}`;
+
+      // Prepare logistics data for API call
+      const logisticsData: CreateLogisticsData = {
+        order_id: order.id,
+        delivery_person_id: deliveryPersonId || null,
+        delivery_method: deliveryMethod,
+        delivery_status: "dispatched",
+        recipient_name: customerData.name,
+        recipient_phone: customerData.phone || "",
+        delivery_address: fullAddress,
+        city: locationData.city,
+        state: locationData.state || null,
+        country: locationData.country,
+        postal_code: locationData.postal_code || null,
+        tracking_number: trackingNumber,
+        dispatch_time: new Date().toISOString(),
+        estimated_delivery_time: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),
+        notes: null
+      };
+
+      try {
+        // Create the logistics entry using the API
+        const createdLogistics = await createLogistics(logisticsData);
+        setLogisticsData(createdLogistics);
+        setDeliveryAddress(fullAddress);
+        setIsDeliveryLocationModalOpen(false);
+        
+        toast({
+          title: "Success",
+          description: `Order dispatched successfully. Tracking number: ${trackingNumber}`,
+        });
+        
+        router.refresh();
+      } catch (error) {
+        toast({
+          title: "Error",
+          description: "Failed to create logistics entry. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to dispatch order. Please try again.",
+        variant: "destructive",
+      });
+    }
+  }
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto px-4 py-4 sm:py-6">
+        <div className="flex flex-col items-center justify-center h-64">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-black"></div>
+          <p className="mt-4 text-lg">Loading order details...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (hasError || !order) {
+    return (
+      <div className="container mx-auto px-4 py-4 sm:py-6">
+        <div className="flex flex-col items-center justify-center h-64">
+          <div className="bg-red-100 p-4 rounded-md">
+            <h2 className="text-lg font-semibold text-red-800">Error loading order</h2>
+            <p className="text-red-600">There was a problem loading this order's details.</p>
+            <Button 
+              className="mt-4" 
+              variant="outline"
+              onClick={() => router.back()}
+            >
+              <ArrowLeft className="h-4 w-4 mr-2" /> Return to orders
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-4 sm:py-6">
+      {/* Header Section - Responsive */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <Button variant="ghost" onClick={() => router.back()} size="sm" className="p-2 sm:p-2">
+            <ArrowLeft className="h-4 w-4" />
+          </Button>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-semibold">Order #{order.order_number}</h1>
+            <Badge
+              variant="secondary"
+              className={`text-xs sm:text-sm ${
+                getCurrentStatus() === "completed"
+                  ? "bg-green-100 text-green-800"
+                  : getCurrentStatus() === "cancelled"
+                    ? "bg-red-100 text-red-800"
+                    : getCurrentStatus() === "dispatched"
+                      ? "bg-blue-100 text-blue-800"
+                      : "bg-blue-50 text-blue-700"
+              }`}
+            >
+              {getCurrentStatus().charAt(0).toUpperCase() + getCurrentStatus().slice(1).replace("_", " ")}
+            </Badge>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
+          <Button variant="outline" onClick={handleDispatchOrder} size="sm" className="text-xs sm:text-sm h-8 sm:h-9">
+            <Truck className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
+            Dispatch
+          </Button>
+          <Button variant="outline" size="sm" className="text-xs sm:text-sm h-8 sm:h-9">
+            <Printer className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
+            Print
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-8 w-8 sm:h-9 sm:w-9">
+                <MoreHorizontal className="h-3 w-3 sm:h-4 sm:w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem className="text-xs sm:text-sm">Edit Order</DropdownMenuItem>
+              <DropdownMenuItem className="text-xs sm:text-sm">Cancel Order</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+
+      {/* Main Content - Responsive Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+        {/* Left Column - Takes full width on mobile, 2/3 on desktop */}
+        <div className="lg:col-span-2 space-y-4 sm:space-y-6">
+          {/* Order Summary Card */}
+          <Card className="p-4 sm:p-6">
+            <div className="space-y-3 sm:space-y-4">
+              <div className="flex flex-col sm:flex-row justify-between gap-2 text-xs sm:text-sm">
+                <div>
+                  <div className="text-muted-foreground mb-1">Ordered</div>
+                  <div>{order.order_items.length} Product(s)</div>
+                </div>
+                <div className="sm:text-right">
+                  <div className="text-muted-foreground mb-1">Order created</div>
+                  <div>{new Date(order.created_at).toLocaleString()}</div>
+                </div>
+              </div>
+            </div>
+          </Card>
+
+          {/* Customer Card */}
+          <Card className="p-4 sm:p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <Avatar className="h-8 w-8 sm:h-10 sm:w-10 bg-purple-100">
+                  <AvatarFallback className="text-purple-500 text-xs sm:text-sm">
+                    {order.customer?.name?.charAt(0) || "?"}
+                  </AvatarFallback>
+                </Avatar>
+                <div>
+                  <div className="font-medium text-sm sm:text-base">{order.customer?.name}</div>
+                  <div className="text-xs sm:text-sm text-muted-foreground">Individual</div>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" className="text-xs sm:text-sm h-8 sm:h-9">
+                  <Mail className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
+                  Email
+                </Button>
+                <Button variant="outline" size="sm" className="text-xs sm:text-sm h-8 sm:h-9">
+                  <Phone className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
+                  {order.customer?.phone}
+                </Button>
+              </div>
+            </div>
+          </Card>
+
+          {/* Delivery Progress Card */}
+          <Card className="p-4 sm:p-6">
+            <div className="space-y-3 sm:space-y-4">
+              <h2 className="font-semibold text-sm sm:text-base">DELIVERY PROGRESS</h2>
+              <div className="w-full bg-gray-200 h-1.5 sm:h-2 rounded-full">
+                <div
+                  className="bg-black h-full rounded-full"
+                  style={{
+                    width:
+                      getCurrentStatus() === "completed" ? "100%" : getCurrentStatus() === "dispatched" ? "66%" : "33%",
+                  }}
+                ></div>
+              </div>
+              <div className="flex flex-col sm:flex-row justify-between items-start gap-2 text-xs sm:text-sm">
+                <div>
+                  <div className="text-muted-foreground mb-1">Delivery Status:</div>
+                  <div className="font-semibold text-sm sm:text-base">
+                    {getCurrentStatus().charAt(0).toUpperCase() + getCurrentStatus().slice(1).replace("_", " ")}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground" />
+                  <span className="text-xs sm:text-sm">
+                    {logisticsData?.delivery_address ||
+                      (order.delivery_location
+                        ? `${order.delivery_location.house_number} ${order.delivery_location.street}, ${order.delivery_location.city}`
+                        : "No delivery address set")}
+                  </span>
+                </div>
+              </div>
+              {logisticsData?.tracking_number && (
+                <div className="text-xs sm:text-sm">
+                  <span className="text-muted-foreground">Tracking: </span>
+                  <span className="font-medium">{logisticsData.tracking_number}</span>
+                </div>
+              )}
+            </div>
+          </Card>
+
+          {/* Order Items Table */}
+          <Card className="p-4 sm:p-6 overflow-x-auto">
+            <div className="space-y-4 sm:space-y-6">
+              <div className="min-w-[500px] sm:min-w-full">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="hover:bg-transparent">
+                      <TableHead className="w-[40%] text-xs sm:text-sm">ITEM DETAILS</TableHead>
+                      <TableHead className="text-xs sm:text-sm">QTY</TableHead>
+                      <TableHead className="text-xs sm:text-sm">PRICE</TableHead>
+                      <TableHead className="text-right text-xs sm:text-sm">TOTAL</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {order.order_items.map((item: any) => (
+                      <TableRow key={item.id} className="hover:bg-transparent">
+                        <TableCell className="py-3 sm:py-4">
+                          <div className="flex gap-3 sm:gap-4">
+                            <div>
+                              <div className="font-medium text-xs sm:text-sm">{item.product?.name}</div>
+                            </div>
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-xs sm:text-sm">{item.quantity}</TableCell>
+                        <TableCell className="text-xs sm:text-sm">KES {parseFloat(item.unit_price).toFixed(2)}</TableCell>
+                        <TableCell className="text-right font-medium text-xs sm:text-sm">
+                          KES {parseFloat(item.total_price).toFixed(2)}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+              <div className="space-y-2 text-xs sm:text-sm border-t pt-3 sm:pt-4">
+                <div className="grid grid-cols-3 items-center">
+                  <span className="col-start-2 text-right pr-2 sm:pr-4 text-muted-foreground">Subtotal</span>
+                  <span className="text-right font-medium">KES {parseFloat(order.total_amount.toString()).toFixed(2)}</span>
+                </div>
+                <div className="grid grid-cols-3 items-center">
+                  <div className="col-start-2 flex items-center justify-end pr-2 sm:pr-4">
+                    <span className="text-muted-foreground">Delivery</span>
+                    <HelpCircle className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground ml-1" />
+                  </div>
+                  <span className="text-right font-medium">KES 0.00</span>
+                </div>
+                <div className="grid grid-cols-3 items-center">
+                  <span className="col-start-2 text-right pr-2 sm:pr-4 text-green-600">Discount</span>
+                  <span className="text-right text-green-600">{order.discount ? `(${order.discount}%) - ` : ""}KES {order.discount ? parseFloat(order.discount) * parseFloat(order.total_amount.toString()) / 100 : 0}</span>
+                </div>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        {/* Right Column - Payments/Invoices - Full width on mobile, 1/3 on desktop */}
+        <div className="space-y-4 sm:space-y-6">
+          <Card className="p-4 sm:p-6">
+            <Tabs defaultValue="payments">
+              <TabsList className="w-full">
+                <TabsTrigger value="payments" className="flex-1 text-xs sm:text-sm">
+                  Payments
+                </TabsTrigger>
+                <TabsTrigger value="invoices" className="flex-1 text-xs sm:text-sm">
+                  Invoices
+                </TabsTrigger>
+                <TabsTrigger value="notes" className="flex-1 text-xs sm:text-sm">
+                  Notes
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="payments" className="space-y-3 sm:space-y-4 mt-3 sm:mt-4">
+                <div>
+                  <div className="text-xs sm:text-sm text-muted-foreground mb-1">STATUS:</div>
+                  <Badge variant="secondary" className={`text-xs sm:text-sm ${badgeStyles[paymentStatus]}`}>
+                    {paymentStatus}
+                  </Badge>
+                </div>
+                <div className="space-y-1 sm:space-y-2">
+                  <div className="flex justify-between text-xs sm:text-sm">
+                    <span className="text-muted-foreground">Total Paid:</span>
+                    <span className="font-medium">KES {totalPaid.toFixed(2)}</span>
+                  </div>
+                  <div className="flex justify-between text-xs sm:text-sm">
+                    <span className="text-muted-foreground">Balance:</span>
+                    <span className="font-medium">KES {Math.max(0, parseFloat(order.total_amount.toString()) - totalPaid).toFixed(2)}</span>
+                  </div>
+                </div>
+                {payments && payments.length > 0 ? (
+                  <div className="space-y-3 sm:space-y-4">
+                    {payments.map((payment) => (
+                      <div
+                        key={payment.id}
+                        className="flex justify-between items-start border-b pb-3 sm:pb-4 last:border-b-0"
+                      >
+                        <div>
+                          <div className="font-medium text-xs sm:text-sm">Payment #{payment.id.slice(0, 8)}</div>
+                          <div className="text-xs text-muted-foreground space-y-1">
+                            <div>{payment.payment_method}</div>
+                            {payment.transaction_id && (
+                              <div className="truncate max-w-[120px] sm:max-w-none">Txn: {payment.transaction_id}</div>
+                            )}
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-medium text-xs sm:text-sm">KES {parseFloat(payment.amount_paid).toFixed(2)}</div>
+                          <div className="text-xs text-muted-foreground">
+                            {new Date(payment.created_at).toLocaleDateString()}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-xs sm:text-sm text-muted-foreground">No payments recorded yet</div>
+                )}
+                <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t">
+                  <Button
+                    className="w-full bg-black hover:bg-gray-800 text-white text-xs sm:text-sm h-8 sm:h-9"
+                    onClick={() => setIsPaymentModalOpen(true)}
+                  >
+                    Record Payment
+                    <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4 ml-1 sm:ml-2" />
+                  </Button>
+                </div>
+              </TabsContent>
+              <TabsContent value="invoices" className="space-y-3 sm:space-y-4 mt-3 sm:mt-4">
+                {invoices.length > 0 ? (
+                  invoices.map((invoice) => (
+                    <div key={invoice.id} className="border-b pb-3 sm:pb-4 last:border-b-0">
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <div className="font-medium text-xs sm:text-sm">Invoice #{invoice.invoice_number}</div>
+                          <div className="text-xs text-muted-foreground">
+                            Issued: {new Date(invoice.issued_date).toLocaleDateString()}
+                          </div>
+                          {invoice.payments && invoice.payments.length > 0 && (
+                            <div className="text-xs text-muted-foreground">
+                              {invoice.payments.map((payment, index) => (
+                                <div key={payment.id || index}>
+                                  {payment.payment_method}
+                                  {payment.transaction_id && (
+                                    <div className="truncate max-w-[120px] sm:max-w-none">
+                                      Txn: {payment.transaction_id}
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        <div className="text-right">
+                          <div className="font-medium text-xs sm:text-sm">KES {parseFloat(invoice.total_amount.toString()).toFixed(2)}</div>
+                          <Badge
+                            variant="secondary"
+                            className={`text-xs sm:text-sm ${
+                              invoice.status === "paid"
+                                ? "bg-green-100 text-green-800"
+                                : "bg-yellow-100 text-yellow-800"
+                            }`}
+                          >
+                            {invoice.status}
+                          </Badge>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <div className="text-xs sm:text-sm text-muted-foreground">No invoices yet</div>
+                )}
+              </TabsContent>
+              <TabsContent value="notes">
+                <div className="text-xs sm:text-sm text-muted-foreground">No notes yet</div>
+              </TabsContent>
+            </Tabs>
+          </Card>
+        </div>
+      </div>
+
+      {/* Modals */}
+      <Sheet open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
+        <SheetContent side="right" className="sm:max-w-[425px] w-full">
+          <SheetHeader>
+            <SheetTitle>Record Payment</SheetTitle>
+            <SheetDescription>Enter payment details for order #{order.id}</SheetDescription>
+          </SheetHeader>
+          <PaymentModal orderId={order.id} onClose={() => setIsPaymentModalOpen(false)} />{" "}
+        </SheetContent>
+      </Sheet>
+
+      <DeliveryLocationModal
+        isOpen={isDeliveryLocationModalOpen}
+        onClose={() => setIsDeliveryLocationModalOpen(false)}
+        deliveryLocations={deliveryLocations}
+        customerId={order.customer_id}
+        onLocationSelected={handleDeliveryLocationSelected}
+        onLocationAdded={async (newLocation) => {
+          // For now, we'll just add it to the local state
+          // In a real implementation, this would be handled by the API
+          setDeliveryLocations([...deliveryLocations, newLocation])
+        }}
+        onLocationUpdated={async (updatedLocation) => {
+          // For now, we'll just update the local state
+          // In a real implementation, this would be handled by the API
+          const updatedLocations = deliveryLocations.map((location) => location.id === updatedLocation.id ? updatedLocation : location)
+          setDeliveryLocations(updatedLocations)
+        }}
+        onDispatchInitiated={handleDispatchInitiated} 
+        companyId={""} 
+      />
+    </div>
+  )
+}
