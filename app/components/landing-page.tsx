@@ -129,7 +129,7 @@ export default function LandingPage() {
             <div className="flex h-16 items-center justify-between">
               <div className="flex items-center">
                 <Link href="/" className="flex items-center">
-                  <img src="/logo.png" alt="Cherry360 Logo" className="h-8 object-contain" />
+                  <img src="/logo.png" alt="Citimax Logo" className="h-8 object-contain" />
                 </Link>
               </div>
 
@@ -148,12 +148,12 @@ export default function LandingPage() {
                   </SheetTrigger>
                   <SheetContent side="left" className="w-[280px] bg-white border-gray-200">
                     <div className="flex items-center mb-8">
-                      <img src="/logo.png" alt="Cherry360 Logo" className="h-6 object-contain" />
+                      <img src="/logo.png" alt="Citimax Logo" className="h-6 object-contain" />
                     </div>
                     <nav className="grid gap-4">
                       {/* Navigation links removed */}
                       <div className="border-t border-gray-200 pt-4 mt-4">
-                        <Link href="/sign-in" className="text-gray-900 hover:text-[#D2092D] transition-colors py-2 block" onClick={() => setMobileMenuOpen(false)}>
+                        <Link href="/" className="text-gray-900 hover:text-[#D2092D] transition-colors py-2 block" onClick={() => setMobileMenuOpen(false)}>
                           Sign In
                         </Link>
                         <Button asChild className="w-full mt-3 bg-gradient-to-r from-[#D2092D] to-red-600 hover:from-red-700 hover:to-red-800">
@@ -169,7 +169,7 @@ export default function LandingPage() {
 
               {/* Desktop Auth */}
               <div className="hidden md:flex items-center space-x-4">
-                <Link href="/sign-in" className="text-gray-900 hover:text-[#D2092D] transition-colors font-medium">
+                <Link href="/" className="text-gray-900 hover:text-[#D2092D] transition-colors font-medium">
                   Sign In
                 </Link>
                 <Button asChild className="bg-gradient-to-r from-[#D2092D] to-red-600 hover:from-red-700 hover:to-red-800 text-white border-0 shadow-lg hover:shadow-xl transition-all duration-300">
@@ -204,12 +204,12 @@ export default function LandingPage() {
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6">
               Transform Your Business with
               <span className="block bg-gradient-to-r from-[#D2092D] via-red-600 to-rose-600 bg-clip-text text-transparent">
-                Cherry360 ERP Solution
+                Citimax ERP Solution
               </span>
             </h1>
 
             <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8 leading-relaxed">
-              Introducing Cherry360 - the comprehensive ERP platform designed to streamline your business operations, 
+              Introducing Citimax - the comprehensive ERP platform designed to streamline your business operations, 
               boost productivity, and drive growth. Built for modern businesses ready to scale.
             </p>
 
@@ -251,7 +251,7 @@ export default function LandingPage() {
           <div className="relative w-[800px] h-[400px] bg-gray-50 backdrop-blur-md rounded-xl border border-gray-200 shadow-2xl">
             <div className="absolute inset-4 bg-gradient-to-br from-red-50 to-rose-50 rounded-lg">
               <div className="p-6 text-gray-700 text-sm">
-                <div className="mb-4 font-semibold text-[#D2092D]">Cherry360 Dashboard</div>
+                <div className="mb-4 font-semibold text-[#D2092D]">Citimax Dashboard</div>
                 <div className="grid grid-cols-3 gap-4">
                   <div className="bg-white/80 rounded p-3 border border-gray-200">
                     <div className="text-2xl font-bold text-[#D2092D]">Ksh. 2.4M</div>
@@ -401,10 +401,10 @@ export default function LandingPage() {
             </div>
             <div className="space-y-2">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter text-gray-900">
-                How Cherry360 ERP Works
+                How Citimax ERP Works
               </h2>
               <p className="max-w-[900px] text-sm sm:text-base md:text-lg text-gray-500 mx-auto">
-                Get up and running with Cherry360 ERP in just three simple steps
+                Get up and running with Citimax ERP in just three simple steps
               </p>
             </div>
           </div>
@@ -532,13 +532,13 @@ export default function LandingPage() {
             <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
               Ready to Transform Your Business?
               <span className="block bg-gradient-to-r from-[#D2092D] to-red-600 bg-clip-text text-transparent">
-                Experience Cherry360 ERP
+                Experience Citimax ERP
               </span>
             </h2>
             
             <p className="text-xl text-gray-600 mb-12 max-w-3xl mx-auto">
               Be among the first to experience the future of business management. 
-              Start your free trial today and discover what Cherry360 ERP can do for your business.
+              Start your free trial today and discover what Citimax ERP can do for your business.
             </p>
             
             <div className="flex justify-center items-center mb-12">
@@ -574,7 +574,7 @@ export default function LandingPage() {
           <div className="flex flex-col items-center justify-center text-center">
             <div className="space-y-4 text-center">
               <div className="flex items-center justify-center space-x-2">
-                <img src="/logo.png" alt="Cherry360 Logo" className="h-8 object-contain bg-white rounded px-2 center"/>
+                <img src="/logo.png" alt="Citimax Logo" className="h-8 object-contain bg-white rounded px-2 center"/>
                 <span className="text-xl font-bold text-gray-900"></span>
               </div>
               <p className="text-gray-600 max-w-md">
@@ -586,7 +586,7 @@ export default function LandingPage() {
           
           <div className="border-t border-gray-200 mt-8 pt-8 text-center">
             <p className="text-gray-600 text-sm">
-              © {new Date().getFullYear()} Cherry360. All rights reserved.
+              © {new Date().getFullYear()} Citimax. All rights reserved.
             </p>
           </div>
         </div>

@@ -88,7 +88,7 @@ export function PaymentDetailsSheet({ paymentId, isOpen, onClose }: PaymentDetai
       <div style="max-width: 420px; margin: 0 auto; font-family: Arial, sans-serif; color: #333; border: 1px solid #eee; border-radius: 8px; box-shadow: 0 2px 8px #0001;">
         <div style="background: #E30040; color: #fff; padding: 24px 0; border-radius: 8px 8px 0 0; text-align: center;">
           <h2 style="margin: 0; font-size: 2rem; letter-spacing: 2px;">PAYMENT RECEIPT</h2>
-          <div style="font-size: 1.1rem; margin-top: 8px;">Cherry360</div>
+          <div style="font-size: 1.1rem; margin-top: 8px;">Citimax</div>
         </div>
         <div style="padding: 24px;">
           <div style="margin-bottom: 18px;">
@@ -113,7 +113,7 @@ export function PaymentDetailsSheet({ paymentId, isOpen, onClose }: PaymentDetai
           </div>
           <div style="margin: 32px 0 0 0; text-align: center; color: #888; font-size: 1rem;">
             Thank you for your payment!<br/>
-            <span style="font-size: 0.95rem;">Cherry360 &copy; ${new Date().getFullYear()}</span>
+            <span style="font-size: 0.95rem;">Citimax &copy; ${new Date().getFullYear()}</span>
           </div>
         </div>
       </div>

@@ -33,7 +33,7 @@ export function ReceiptPrinter({ order }: ReceiptPrinterProps) {
     let receipt = ""
 
     // Company Name (from order or fallback)
-    const companyName = order.company?.name || "CHERRY360 STORE"
+    const companyName = order.company?.name || "CITIMAX STORE"
     receipt += center(companyName) + "\n"
     receipt += line + "\n"
 

@@ -2,7 +2,7 @@ import { PaymentsTable } from "./payments-table"
 import { PaymentsSummary } from "./payments-summary"
 
 export const metadata = {
-  title: "Payments | Cherry CRM",
+  title: "Payments | Citimax - Enterprise Resource Management",
   description: "Manage and track your payments",
 }
 

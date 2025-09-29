@@ -3,7 +3,7 @@ import { LogisticsTable } from "./logistics-table"
 import { LogisticsSummary } from "./logistics-summary"
 
 export const metadata = {
-  title: "Logistics | Cherry Chat",
+  title: "Logistics | Citimax - Enterprise Resource Management",
   description: "Manage and track your logistics",
 }
 

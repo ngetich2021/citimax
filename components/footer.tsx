@@ -7,7 +7,7 @@ export function Footer() {
       <div className="container mx-auto px-4 py-6">
         <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-4 md:justify-start">
-            <Link href="/" className="text-sm font-medium">
+            <Link href="/landing" className="text-sm font-medium">
               Home
             </Link>
             <Link href="/about" className="text-sm font-medium">

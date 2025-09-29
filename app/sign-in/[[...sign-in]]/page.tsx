@@ -146,17 +146,17 @@ const signupFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfDiDahIMbcr_Gcl
       <div className="max-w-md w-full space-y-8">
         {/* Logo */}
         <div className="flex justify-center">
-          <img src="/logo.png" alt="Cherry360 Logo" className="h-12 object-contain mb-2" style={{ width: 'auto', maxWidth: 180 }} />
+          <img src="/logo.png" alt="Citimax Logo" className="h-12 object-contain mb-2" style={{ width: 'auto', maxWidth: 180 }} />
         </div>
         {/* Header */}
         <div className="text-center">
           <h2 className="mt-6 text-3xl font-bold tracking-tight text-gray-900">Welcome back</h2>
-          <p className="mt-2 text-sm text-gray-600">
+          {/* <p className="mt-2 text-sm text-gray-600">
             Don't have an account?{" "}
             <Link href={signupFormUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-pink-600 hover:text-pink-500">
               Sign up for free
             </Link>
-          </p>
+          </p> */}
         </div>
 
         {/* Form */}

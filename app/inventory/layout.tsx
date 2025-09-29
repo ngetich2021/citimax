@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { AppLayout } from "@/components/layouts/app-layout"
 
 export const metadata: Metadata = {
-  title: "Inventory Management | Cherry360",
+  title: "Inventory Management | Citimax",
   description: "Manage your products, batches, and stock counts",
 };
 

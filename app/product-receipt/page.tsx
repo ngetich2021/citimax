@@ -1,7 +1,7 @@
 import { ProductReceiptPage } from "./components/ProductReceiptPage";
 
 export const metadata = {
-  title: "Product Receipts | Cherry360",
+  title: "Product Receipts | Citimax",
   description: "Manage and view product receipts",
 };
 

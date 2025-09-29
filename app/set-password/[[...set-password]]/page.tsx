@@ -130,7 +130,7 @@ export default function SetPasswordPage() {
       <div className="max-w-md w-full space-y-8">
         {/* Logo */}
         <div className="flex justify-center">
-          <img src="/logo.png" alt="Cherry360 Logo" className="h-12 object-contain mb-2" style={{ width: 'auto', maxWidth: 180 }} />
+          <img src="/logo.png" alt="Citimax Logo" className="h-12 object-contain mb-2" style={{ width: 'auto', maxWidth: 180 }} />
         </div>
         {/* Header */}
         <div className="text-center">

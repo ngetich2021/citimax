@@ -85,7 +85,7 @@ export function TopNav() {
                   </nav>
                   <div className="mt-6 pt-6 border-t border-gray-200">
                     <div className="flex flex-col space-y-3 px-3">
-                      <Link href="/sign-in" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>
                         <Button variant="outline" className="w-full justify-center">
                           Sign In
                         </Button>
@@ -101,7 +101,7 @@ export function TopNav() {
           </div>
 
           <div className="hidden md:flex items-center space-x-4">
-            <Link href="/sign-in">
+            <Link href="/">
               <Button variant="ghost">Sign In</Button>
             </Link>
             <Link href="/sign-up">

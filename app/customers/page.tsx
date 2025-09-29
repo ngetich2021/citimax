@@ -1,7 +1,7 @@
 import { CustomersPage } from "./components/CustomersPage"
 
 export const metadata = {
-  title: "Customers | Cherry360",
+  title: "Customers | Citimax",
   description: "Manage and view customer information",
 }
 

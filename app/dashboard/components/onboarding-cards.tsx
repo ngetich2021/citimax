@@ -126,7 +126,7 @@ export function OnboardingCards({ onGoToDashboard }: OnboardingCardsProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Building2 className="h-5 w-5" />
-            Welcome to Cherry360!
+            Welcome to Citimax!
           </CardTitle>
           <CardDescription>
             Let's get you started with setting up your business
@@ -156,7 +156,7 @@ export function OnboardingCards({ onGoToDashboard }: OnboardingCardsProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-green-800">
             <CheckCircle className="h-5 w-5" />
-            Welcome to Cherry360!
+            Welcome to Citimax!
           </CardTitle>
           <CardDescription className="text-green-700">
             You're all set up! Your business is ready to grow.
@@ -200,7 +200,7 @@ export function OnboardingCards({ onGoToDashboard }: OnboardingCardsProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Building2 className="h-5 w-5" />
-            Welcome to Cherry360!
+            Welcome to Citimax!
           </CardTitle>
           <CardDescription>
             Let's get you started with setting up your business. Complete these steps to unlock the full potential of your dashboard.

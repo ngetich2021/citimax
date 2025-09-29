@@ -93,7 +93,7 @@ export default function ContactPage() {
         </div>
 
         <div className="mt-12 text-center">
-          <Link href="/">
+          <Link href="/landing">
             <Button variant="outline">Back to Home</Button>
           </Link>
         </div>

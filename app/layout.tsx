@@ -13,7 +13,7 @@ const figtree = Figtree({
 })
 
 export const metadata: Metadata = {
-  title: "Cherry 360 ERP",
+  title: "Citimax ERP",
   description: "Comprehensive Business Automation ERP Solution",
 }
 

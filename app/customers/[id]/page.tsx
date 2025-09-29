@@ -3,7 +3,7 @@ import { CustomerProfile } from "./customer-profile"
 import { Skeleton } from "@/components/ui/skeleton"
 
 export const metadata = {
-  title: "Customer Profile | Cherry360",
+  title: "Customer Profile | Citimax",
   description: "View and manage customer information",
 }
 
