@@ -230,7 +230,7 @@ export default function ExpenseDetailsPage() {
           )}
           <div>
             <p className="text-sm font-medium text-gray-500">Created By</p>
-            <p className="text-lg">{expense.created_by_name}</p>
+            <p className="text-lg">{expense.created_by.first_name} {expense.created_by.last_name}</p>
           </div>
           <div>
             <p className="text-sm font-medium text-gray-500">Created At</p>

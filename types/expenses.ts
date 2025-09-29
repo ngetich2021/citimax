@@ -1,4 +1,8 @@
+import { ReactNode } from "react"
+
 export interface Expense {
+  store_name: ReactNode
+  category_name: ReactNode
   id: string
   company_id: string
   store_id: string | null
