@@ -92,7 +92,7 @@ export default function PayrollDetailPage() {
     return (
       <div className="container mx-auto py-6">
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#E30040]"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
           <span className="ml-2">Loading payroll record...</span>
         </div>
       </div>
@@ -150,7 +150,7 @@ export default function PayrollDetailPage() {
             <Button 
               size="sm" 
               onClick={() => setShowApprovalDialog(true)}
-              className="bg-[#E30040] hover:bg-[#E30040]/90"
+              className="bg-primary hover:bg-primary/90"
             >
               <CheckCircle className="h-4 w-4 mr-2" />
               Approve
@@ -224,7 +224,7 @@ export default function PayrollDetailPage() {
             <div className="h-4 w-4 text-blue-600">₦</div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-[#E30040]">
+            <div className="text-2xl font-bold text-primary">
               {formatCurrency(parseFloat(payrollRecord.total_net_pay))}
             </div>
             <p className="text-xs text-muted-foreground">

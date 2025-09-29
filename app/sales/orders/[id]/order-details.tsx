@@ -329,8 +329,8 @@ export function OrderDetails({ order }: OrderDetailsProps) {
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="bg-red-50 p-6 rounded-lg">
-          <h2 className="text-lg font-semibold text-red-800">Error Loading Order</h2>
-          <p className="mt-2 text-red-700">Order data is not available.</p>
+          <h2 className="text-lg font-semibold text-primary">Error Loading Order</h2>
+          <p className="mt-2 text-primary/80">Order data is not available.</p>
           <Button 
             variant="outline" 
             onClick={() => router.back()} 

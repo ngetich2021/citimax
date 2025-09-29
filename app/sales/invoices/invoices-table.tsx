@@ -228,7 +228,7 @@ export function InvoicesTable({ initialInvoices = [] }: InvoicesTableProps) {
               <DropdownMenuSeparator />
               <DropdownMenuItem 
                 onClick={(e) => { e.stopPropagation(); handleDeleteInvoice(invoice); }}
-                className="text-red-600"
+                className="text-primary"
               >
                 <Trash2 className="mr-2 h-4 w-4" />
                 Delete Invoice
@@ -350,7 +350,7 @@ export function InvoicesTable({ initialInvoices = [] }: InvoicesTableProps) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Overdue</CardTitle>
-            <Calendar className="h-4 w-4 text-red-500" />
+            <Calendar className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
             {isLoading ? (
@@ -538,7 +538,7 @@ export function InvoicesTable({ initialInvoices = [] }: InvoicesTableProps) {
             size="sm"
             onClick={() => setCurrentPage((old) => Math.max(old - 1, 1))}
             disabled={currentPage === 1}
-            className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+            className="border-gray-200 hover:bg-primary/10 hover:text-primary hover:border-primary"
           >
             <ChevronLeft className="h-4 w-4" />
             Previous
@@ -551,7 +551,7 @@ export function InvoicesTable({ initialInvoices = [] }: InvoicesTableProps) {
             size="sm"
             onClick={() => setCurrentPage((old) => Math.min(old + 1, totalPages || 1))}
             disabled={currentPage === totalPages || totalPages === 0}
-            className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+            className="border-gray-200 hover:bg-primary/10 hover:text-primary hover:border-primary"
           >
             Next
             <ChevronRight className="h-4 w-4" />

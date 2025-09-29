@@ -570,7 +570,7 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
             <div className="flex items-start gap-5">
               <Avatar className="h-20 w-20 border-4 border-white shadow-md">
                 <AvatarImage src={customer.avatar_url || ""} alt={customer.name} />
-                <AvatarFallback className="bg-[#E30040] text-white text-2xl">
+                <AvatarFallback className="bg-primary text-white text-2xl">
                   {getInitials(customer.name)}
                 </AvatarFallback>
               </Avatar>
@@ -631,12 +631,12 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
                   ) : (
                     <>
                       <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full shadow-sm">
-                        <Mail className="h-4 w-4 text-[#E30040]" />
+                        <Mail className="h-4 w-4 text-primary" />
                         <span>{customer.email}</span>
                       </div>
                       {customer.phone && (
                         <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full shadow-sm">
-                          <Phone className="h-4 w-4 text-[#E30040]" />
+                          <Phone className="h-4 w-4 text-primary" />
                           <span>{customer.phone}</span>
                         </div>
                       )}
@@ -644,7 +644,7 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
                   )}
                   {!isEditing && customer.company && (
                     <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full shadow-sm">
-                      <Building className="h-4 w-4 text-[#E30040]" />
+                      <Building className="h-4 w-4 text-primary" />
                       <span>{customer.company}</span>
                     </div>
                   )}
@@ -701,7 +701,7 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
                 ) : (
                   (customer.address || customer.city || customer.state || customer.country) && (
                     <div className="flex items-center gap-2 text-sm text-gray-600 mt-2 mb-3 bg-white px-3 py-1.5 rounded-full shadow-sm">
-                      <MapPin className="h-4 w-4 text-[#E30040]" />
+                      <MapPin className="h-4 w-4 text-primary" />
                       <span>
                         {[customer.address, customer.city, customer.state, customer.country, customer.postal_code]
                           .filter(Boolean)
@@ -797,7 +797,7 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
                     variant="outline"
                     className="w-full justify-start gap-2 h-12 shadow hover:shadow-md bg-white border-gray-200"
                   >
-                    <PhoneCall className="h-5 w-5 text-[#E30040]" />
+                    <PhoneCall className="h-5 w-5 text-primary" />
                     <span className="font-medium">Schedule Call</span>
                   </Button>
                 </DialogTrigger>
@@ -808,7 +808,7 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
                     variant="outline"
                     className="w-full justify-start gap-2 h-12 shadow hover:shadow-md bg-white border-gray-200"
                   >
-                    <Users className="h-5 w-5 text-[#E30040]" />
+                    <Users className="h-5 w-5 text-primary" />
                     <span className="font-medium">Schedule Meeting</span>
                   </Button>
                 </DialogTrigger>
@@ -819,7 +819,7 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
                     variant="outline"
                     className="w-full justify-start gap-2 h-12 shadow hover:shadow-md bg-white border-gray-200"
                   >
-                    <ListTodo className="h-5 w-5 text-[#E30040]" />
+                    <ListTodo className="h-5 w-5 text-primary" />
                     <span className="font-medium">Create Task</span>
                   </Button>
                 </DialogTrigger>
@@ -834,35 +834,35 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
                 <TabsList className="h-14 bg-transparent p-0 w-full justify-start gap-8">
                   <TabsTrigger
                     value="chat"
-                    className="data-[state=active]:border-b-2 data-[state=active]:border-[#E30040] data-[state=active]:text-[#E30040] data-[state=active]:shadow-none rounded-none px-2 py-4 h-full bg-transparent flex items-center gap-2 transition-all font-medium"
+                    className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none px-2 py-4 h-full bg-transparent flex items-center gap-2 transition-all font-medium"
                   >
                     <MessageSquare className="h-5 w-5" />
                     <span>Chat</span>
                   </TabsTrigger>
                   {/* <TabsTrigger
                     value="notes"
-                    className="data-[state=active]:border-b-2 data-[state=active]:border-[#E30040] data-[state=active]:text-[#E30040] data-[state=active]:shadow-none rounded-none px-2 py-4 h-full bg-transparent flex items-center gap-2 transition-all font-medium"
+                    className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none px-2 py-4 h-full bg-transparent flex items-center gap-2 transition-all font-medium"
                   >
                     <FileText className="h-5 w-5" />
                     <span>Notes</span>
                   </TabsTrigger>
                   <TabsTrigger
                     value="activities"
-                    className="data-[state=active]:border-b-2 data-[state=active]:border-[#E30040] data-[state=active]:text-[#E30040] data-[state=active]:shadow-none rounded-none px-2 py-4 h-full bg-transparent flex items-center gap-2 transition-all font-medium"
+                    className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none px-2 py-4 h-full bg-transparent flex items-center gap-2 transition-all font-medium"
                   >
                     <Calendar className="h-5 w-5" />
                     <span>Activities</span>
                   </TabsTrigger> */}
                   <TabsTrigger
                     value="orders"
-                    className="data-[state=active]:border-b-2 data-[state=active]:border-[#E30040] data-[state=active]:text-[#E30040] data-[state=active]:shadow-none rounded-none px-2 py-4 h-full bg-transparent flex items-center gap-2 transition-all font-medium"
+                    className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none px-2 py-4 h-full bg-transparent flex items-center gap-2 transition-all font-medium"
                   >
                     <ShoppingCart className="h-5 w-5" />
                     <span>Orders</span>
                   </TabsTrigger>
                   <TabsTrigger
                     value="payments"
-                    className="data-[state=active]:border-b-2 data-[state=active]:border-[#E30040] data-[state=active]:text-[#E30040] data-[state=active]:shadow-none rounded-none px-2 py-4 h-full bg-transparent flex items-center gap-2 transition-all font-medium"
+                    className="data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none rounded-none px-2 py-4 h-full bg-transparent flex items-center gap-2 transition-all font-medium"
                   >
                     <CreditCard className="h-5 w-5" />
                     <span>Payments</span>
@@ -897,7 +897,7 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
                         <div
                           className={`max-w-[80%] rounded-lg p-3 ${
                             message.sender_type === "agent"
-                              ? "bg-[#E30040] text-white rounded-tr-none shadow-md"
+                              ? "bg-primary text-white rounded-tr-none shadow-md"
                               : "bg-gray-100 text-gray-800 rounded-tl-none shadow-sm"
                           }`}
                         >
@@ -935,9 +935,9 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
                         sendMessage()
                       }
                     }}
-                    className="flex-1 border-2 border-gray-300 focus:border-[#E30040] h-12"
+                    className="flex-1 border-2 border-gray-300 focus:border-primary h-12"
                   />
-                  <Button onClick={sendMessage} size="lg" className="bg-[#E30040] hover:bg-[#C30035] h-12 px-5">
+                  <Button onClick={sendMessage} size="lg" className="bg-primary hover:bg-primary/90 h-12 px-5">
                     <Send className="h-5 w-5" />
                   </Button>
                 </div>

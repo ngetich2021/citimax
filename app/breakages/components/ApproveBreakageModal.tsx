@@ -401,7 +401,7 @@ export function ApproveBreakageModal({
                     ? "bg-green-600 hover:bg-green-700" 
                     : formData.decision === "rejected"
                     ? "bg-red-600 hover:bg-red-700"
-                    : "bg-[#E30040] hover:bg-[#E30040]/90"
+                    : "bg-[#1E2764] hover:bg-[#1E2764]/90"
                 )}
               >
                 {loading ? (

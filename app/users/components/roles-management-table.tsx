@@ -386,7 +386,7 @@ export function RolesManagementTable() {
                 variant="outline"
                 size="sm"
                 onClick={() => setIsAddRoleSheetOpen(true)}
-                className="border-[#E30040] text-[#E30040] hover:bg-[#E30040]/10"
+                className="border-primary text-primary hover:bg-primary/10"
               >
                 <Plus className="mr-2 h-4 w-4" />
                 Add Role

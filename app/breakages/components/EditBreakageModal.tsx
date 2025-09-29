@@ -529,7 +529,7 @@ export function EditBreakageModal({
                       </div>
                       <Button
                         onClick={addSelectedProduct}
-                        className="bg-[#E30040] hover:bg-[#E30040]/90"
+                        className="bg-[#1E2764] hover:bg-[#1E2764]/90"
                       >
                         <Plus className="h-4 w-4 mr-2" />
                         Add to Breakage
@@ -584,7 +584,7 @@ export function EditBreakageModal({
                             variant="ghost"
                             size="icon"
                             onClick={() => removeItem(index)}
-                            className="absolute top-2 right-2 text-gray-400 hover:text-red-600"
+                            className="absolute top-2 right-2 text-gray-400 hover:text-primary"
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
@@ -698,7 +698,7 @@ export function EditBreakageModal({
               <Button 
                 onClick={handleSubmit} 
                 disabled={loading || formData.items.length === 0}
-                className="bg-[#E30040] hover:bg-[#E30040]/90"
+                className="bg-[#1E2764] hover:bg-[#1E2764]/90"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />

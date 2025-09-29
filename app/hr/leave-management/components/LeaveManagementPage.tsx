@@ -119,7 +119,7 @@ export function LeaveManagementPage() {
               <h1 className="text-3xl font-bold tracking-tight">Leave Management</h1>
               <p className="text-muted-foreground">Manage employee leave requests and approvals</p>
             </div>
-            <Button onClick={() => setCreateSheetOpen(true)}>Request Leave</Button>
+            {/* <Button onClick={() => setCreateSheetOpen(true)}>Request Leave</Button> */}
           </div>
         </div>
 

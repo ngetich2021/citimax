@@ -115,7 +115,7 @@ export function SalaryAdvancePage() {
               <h1 className="text-3xl font-bold tracking-tight">Salary Advance</h1>
               <p className="text-muted-foreground">Manage employee salary advance requests and approvals</p>
             </div>
-            <Button onClick={() => setCreateSheetOpen(true)}>Request Salary Advance</Button>
+            {/* <Button onClick={() => setCreateSheetOpen(true)}>Request Salary Advance</Button> */}
           </div>
         </div>
 

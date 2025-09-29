@@ -79,7 +79,7 @@ export function PayrollApprovalDialog({
           <div className="bg-gray-50 p-4 rounded-lg space-y-3">
             <div className="flex justify-between items-center">
               <span className="text-sm font-medium text-gray-600">Payroll Number</span>
-              <span className="text-sm font-semibold text-[#E30040]">
+              <span className="text-sm font-semibold text-primary">
                 {payrollRecord.payroll_number}
               </span>
             </div>
@@ -100,7 +100,7 @@ export function PayrollApprovalDialog({
 
             <div className="flex justify-between items-center">
               <span className="text-sm font-medium text-gray-600">Total Net Pay</span>
-              <span className="text-sm font-bold text-[#E30040]">
+              <span className="text-sm font-bold text-primary">
                 {formatCurrency(parseFloat(payrollRecord.total_net_pay))}
               </span>
             </div>
@@ -154,7 +154,7 @@ export function PayrollApprovalDialog({
           <Button
             onClick={handleApprove}
             disabled={loading || !canApprove}
-            className="bg-[#E30040] hover:bg-[#E30040]/90"
+            className="bg-primary hover:bg-primary/90"
           >
             {loading ? (
               <>

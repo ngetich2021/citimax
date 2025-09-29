@@ -281,7 +281,7 @@ export function CreateLogisticsSheet({ isOpen, onOpenChange, onLogisticsCreated 
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
               Cancel
             </Button>
-            <Button type="submit" className="bg-[#E30040] hover:bg-[#E30040]/90" disabled={loading}>
+            <Button type="submit" className="bg-[#1E2764] hover:bg-[#1E2764]/90" disabled={loading}>
               {loading ? "Creating..." : "Create Delivery"}
             </Button>
           </SheetFooter>

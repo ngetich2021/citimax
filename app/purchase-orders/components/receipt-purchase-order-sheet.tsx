@@ -201,7 +201,7 @@ export function ReceiptPurchaseOrderSheet({ open, onOpenChange, order, onPurchas
                     <div className="text-sm text-orange-600 font-medium">Partial Receipt</div>
                   )}
                   {getTotalReceived() === 0 && (
-                    <div className="text-sm text-red-600 font-medium">No Items Receipted</div>
+                    <div className="text-sm text-primary font-medium">No Items Receipted</div>
                   )}
                 </div>
               </div>

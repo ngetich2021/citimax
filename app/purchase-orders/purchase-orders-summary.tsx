@@ -67,7 +67,7 @@ export function PurchaseOrdersSummary({ refreshKey }: PurchaseOrdersSummaryProps
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Total Orders</CardTitle>
-          <ReceiptText className="h-4 w-4 text-[#E30040]" />
+          <ReceiptText className="h-4 w-4 text-primary" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{summary.total}</div>

@@ -95,7 +95,7 @@ export function CustomersSummary({ customers, loading }: CustomersSummaryProps) 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Total Customers</CardTitle>
-          <Users className="h-4 w-4 text-[#E30040]" />
+          <Users className="h-4 w-4 text-[primary]" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{summary.totalCustomers}</div>
@@ -106,7 +106,7 @@ export function CustomersSummary({ customers, loading }: CustomersSummaryProps) 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Active Customers</CardTitle>
-          <UserCheck className="h-4 w-4 text-[#E30040]" />
+          <UserCheck className="h-4 w-4 text-[primary]" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{summary.activeCustomers}</div>
@@ -117,7 +117,7 @@ export function CustomersSummary({ customers, loading }: CustomersSummaryProps) 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Leads</CardTitle>
-          <UserX className="h-4 w-4 text-[#E30040]" />
+          <UserX className="h-4 w-4 text-[primary]" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{summary.leadsCustomers}</div>
@@ -128,7 +128,7 @@ export function CustomersSummary({ customers, loading }: CustomersSummaryProps) 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
-          <TrendingUp className="h-4 w-4 text-[#E30040]" />
+          <TrendingUp className="h-4 w-4 text-[primary]" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">KES {summary.totalSpend.toLocaleString()}</div>

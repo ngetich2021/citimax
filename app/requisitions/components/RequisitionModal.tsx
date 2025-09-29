@@ -164,7 +164,7 @@ export function RequisitionModal({
                       </h4>
                       <div className="flex items-center space-x-3">
                         <Avatar className="h-8 w-8">
-                          <AvatarFallback className="bg-[#E30040]/10 text-[#E30040] text-sm">
+                          <AvatarFallback className="bg-primary/10 text-primary text-sm">
                             {currentRequisition.requester.first_name[0]}
                             {currentRequisition.requester.last_name[0]}
                           </AvatarFallback>
@@ -310,7 +310,7 @@ export function RequisitionModal({
               {canEdit && (
                 <Button
                   onClick={() => setEditModalOpen(true)}
-                  className="bg-[#E30040] hover:bg-[#E30040]/90"
+                  className="bg-primary hover:bg-primary/90"
                 >
                   <Edit className="h-4 w-4 mr-1" />
                   Edit

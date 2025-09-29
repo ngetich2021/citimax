@@ -255,8 +255,8 @@ export function CreateDispatchFromRequisitionModal({
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b bg-gradient-to-r from-slate-50 to-white">
           <div className="flex items-center space-x-3">
-            <div className="p-2 bg-[#E30040]/10 rounded-lg">
-              <Package className="h-5 w-5 text-[#E30040]" />
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <Package className="h-5 w-5 text-primary" />
             </div>
             <div>
               <h2 className="text-xl font-semibold text-gray-900">Create Dispatch from Requisition</h2>
@@ -558,7 +558,7 @@ export function CreateDispatchFromRequisitionModal({
           <Button 
             onClick={handleSubmit} 
             disabled={loading || formData.items.length === 0}
-            className="bg-[#E30040] hover:bg-[#E30040]/90"
+            className="bg-primary hover:bg-primary/90"
           >
             {loading ? (
               <Loader2 className="h-4 w-4 mr-2 animate-spin" />

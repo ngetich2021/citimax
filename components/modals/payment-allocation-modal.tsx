@@ -307,7 +307,7 @@ export function PaymentAllocationModal({
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="text-lg">Invoice Allocations</CardTitle>
-              <Button onClick={addAllocation} size="sm" className="bg-[#E30040] hover:bg-[#E30040]/90">
+              <Button onClick={addAllocation} size="sm" className="bg-[#1E2764] hover:bg-[#1E2764]/90">
                 <Plus className="h-4 w-4 mr-1" />
                 Add Allocation
               </Button>
@@ -456,7 +456,7 @@ export function PaymentAllocationModal({
           <Button 
             onClick={handleSubmit} 
             disabled={submitting || allocations.length === 0 || totalAllocated === 0 || remainingAmount < 0}
-            className="bg-[#E30040] hover:bg-[#E30040]/90"
+            className="bg-primary hover:bg-primary/90"
           >
             {submitting ? (
               <>

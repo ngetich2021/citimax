@@ -281,7 +281,7 @@ export default function ChartOfAccountsPage() {
                         </DropdownMenuItem>
                         <DropdownMenuItem 
                           onClick={() => handleDeleteAccount(account)}
-                          className="text-red-600"
+                          className="text-primary"
                         >
                           <Trash2 className="h-4 w-4 mr-2" />
                           Delete

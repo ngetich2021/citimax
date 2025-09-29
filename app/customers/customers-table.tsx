@@ -317,7 +317,7 @@ export default function Customers() {
   if (dataError) {
     return (
       <div className="text-center py-10">
-        <p className="text-red-600 text-lg mb-2">Error loading customers:</p>
+        <p className="text-primary text-lg mb-2">Error loading customers:</p>
         <p className="text-gray-700 mb-4">{dataError instanceof Error ? dataError.message : String(dataError)}</p>
         <Button onClick={fetchCustomers} disabled={isEffectivelyLoading}>
           <RefreshCw className={`mr-2 h-4 w-4 ${isEffectivelyLoading ? "animate-spin" : ""}`} /> Try Again
@@ -370,7 +370,7 @@ export default function Customers() {
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="default" size="sm" className="bg-[#E30040] hover:bg-[#E30040]/90">
+                        <Button variant="default" size="sm" className="bg-primary hover:bg-primary/90">
                           <CheckSquare className="mr-2 h-4 w-4" />
                           {selectedCustomers.length} Selected
                         </Button>
@@ -423,7 +423,7 @@ export default function Customers() {
               size="sm"
               onClick={() => setIsCreateModalOpen(true)}
               disabled={authIsLoading || isEffectivelyLoading}
-              className="border-[#E30040] text-[#E30040] hover:bg-[#E30040]/10"
+              className="border-primary text-primary hover:bg-primary/10"
             >
               <UserPlus className="mr-2 h-4 w-4" />
               Add Customer
@@ -443,11 +443,11 @@ export default function Customers() {
               <Button
                 onClick={() => importFileRef.current?.click()}
                 variant="outline"
-                className="border-gray-300 hover:border-[#E30040] hover:text-[#E30040]"
+                className="border-gray-300 hover:border-primary hover:text-primary"
               >
                 <FileUp className="mr-2 h-4 w-4" /> Import CSV
               </Button>
-              <Button onClick={() => setIsCreateModalOpen(true)} className="bg-[#E30040] hover:bg-[#E30040]/90">
+              <Button onClick={() => setIsCreateModalOpen(true)} className="bg-primary hover:bg-primary/90">
                 <UserPlus className="mr-2 h-4 w-4" /> Add Customer
               </Button>
             </div>
@@ -467,7 +467,7 @@ export default function Customers() {
                         }
                         onCheckedChange={toggleSelectAll}
                         aria-label="Select all customers on current page"
-                        className="rounded-sm border-gray-400 data-[state=checked]:bg-[#E30040] data-[state=checked]:border-[#E30040]"
+                        className="rounded-sm border-gray-400 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                         disabled={paginatedCustomers.length === 0}
                       />
                     </div>
@@ -512,8 +512,8 @@ export default function Customers() {
                   : paginatedCustomers.map((customer) => (
                       <TableRow
                         key={customer.id}
-                        className={`hover:bg-[#E30040]/5 transition-colors duration-150 ${
-                          selectedCustomers.includes(customer.id) ? "bg-[#E30040]/10" : ""
+                        className={`hover:bg-primary/5 transition-colors duration-150 ${
+                          selectedCustomers.includes(customer.id) ? "bg-primary/10" : ""
                         }`}
                       >
                         <TableCell className="px-2 py-3">
@@ -523,7 +523,7 @@ export default function Customers() {
                               onCheckedChange={() => toggleSelectCustomer(customer.id)}
                               onClick={(e) => e.stopPropagation()}
                               aria-label={`Select ${customer.name}`}
-                              className="rounded-sm border-gray-400 data-[state=checked]:bg-[#E30040] data-[state=checked]:border-[#E30040]"
+                              className="rounded-sm border-gray-400 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                             />
                           </div>
                         </TableCell>
@@ -604,7 +604,7 @@ export default function Customers() {
                                   e.stopPropagation()
                                   handleDeleteCustomer(customer.id)
                                 }}
-                                className="text-red-600 focus:text-red-600"
+                                className="text-primary focus:text-primary"
                               >
                                 Delete Customer
                               </DropdownMenuItem>
@@ -658,7 +658,7 @@ export default function Customers() {
                 size="sm"
                 onClick={() => setCurrentPage((old) => Math.max(old - 1, 1))}
                 disabled={currentPage === 1}
-                className="border-gray-300 hover:border-[#E30040] hover:text-[#E30040]"
+                className="border-gray-300 hover:border-primary hover:text-primary"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span className="hidden sm:inline ml-1">Previous</span>
@@ -671,7 +671,7 @@ export default function Customers() {
                 size="sm"
                 onClick={() => setCurrentPage((old) => Math.min(old + 1, totalPages > 0 ? totalPages : 1))}
                 disabled={currentPage === totalPages || totalPages === 0}
-                className="border-gray-300 hover:border-[#E30040] hover:text-[#E30040]"
+                className="border-gray-300 hover:border-primary hover:text-primary"
               >
                 <span className="hidden sm:inline mr-1">Next</span>
                 <ChevronRight className="h-4 w-4" />

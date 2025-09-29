@@ -497,7 +497,7 @@ export default function InvoiceDetailPage() {
           </Button>
 
           {(invoice.status === 'draft' || invoice.status === 'sent') && (
-            <Button variant="outline" size="sm" onClick={handleDeleteInvoice} className="text-red-600 hover:text-red-700">
+            <Button variant="outline" size="sm" onClick={handleDeleteInvoice} className="text-primary hover:text-primary/80">
               <Trash2 className="h-4 w-4 mr-2" />
               Delete
             </Button>
@@ -593,7 +593,7 @@ export default function InvoiceDetailPage() {
                 {parseFloat(invoice.balance_amount.toString()) > 0 && (
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Balance Due:</span>
-                    <span className="font-bold text-red-600">{formatCurrency(invoice.balance_amount)}</span>
+                    <span className="font-bold text-primary">{formatCurrency(invoice.balance_amount)}</span>
                   </div>
                 )}
               </div>

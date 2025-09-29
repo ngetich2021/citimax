@@ -5,7 +5,7 @@ export default function ContactPage() {
   return (
     <div className="container mx-auto py-12 px-4">
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-3xl font-bold mb-6 text-pink-700">Contact Our Sales Team</h1>
+        <h1 className="text-3xl font-bold mb-6 text-blue-700">Contact Our Sales Team</h1>
         <p className="text-gray-600 mb-8">
           Have questions about Cherry CRM? Our team is here to help. Fill out the form below and we'll get back to you
           as soon as possible.
@@ -20,7 +20,7 @@ export default function ContactPage() {
               <input
                 type="text"
                 id="first-name"
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-500 focus:ring-pink-500 p-2 border"
+                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border"
               />
             </div>
             <div>
@@ -30,7 +30,7 @@ export default function ContactPage() {
               <input
                 type="text"
                 id="last-name"
-                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-500 focus:ring-pink-500 p-2 border"
+                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border"
               />
             </div>
           </div>
@@ -42,7 +42,7 @@ export default function ContactPage() {
             <input
               type="email"
               id="email"
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-500 focus:ring-pink-500 p-2 border"
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border"
             />
           </div>
 
@@ -53,7 +53,7 @@ export default function ContactPage() {
             <input
               type="text"
               id="company"
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-500 focus:ring-pink-500 p-2 border"
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border"
             />
           </div>
 
@@ -64,7 +64,7 @@ export default function ContactPage() {
             <input
               type="tel"
               id="phone"
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-500 focus:ring-pink-500 p-2 border"
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border"
             />
           </div>
 
@@ -75,12 +75,12 @@ export default function ContactPage() {
             <textarea
               id="message"
               rows={4}
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-500 focus:ring-pink-500 p-2 border"
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-2 border"
             ></textarea>
           </div>
 
           <div>
-            <Button type="submit" className="w-full bg-pink-600 hover:bg-pink-700">
+            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700">
               Send Message
             </Button>
           </div>
@@ -88,7 +88,7 @@ export default function ContactPage() {
 
         <div className="mt-12 text-center">
           <p className="text-gray-600 mb-4">Prefer to talk to someone directly?</p>
-          <p className="text-xl font-semibold text-pink-700">+1 (555) 123-4567</p>
+          <p className="text-xl font-semibold text-blue-700">+1 (555) 123-4567</p>
           <p className="text-gray-600 mt-2">Monday - Friday, 9am - 5pm EST</p>
         </div>
 

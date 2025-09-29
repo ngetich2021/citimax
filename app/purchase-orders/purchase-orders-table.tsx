@@ -240,7 +240,7 @@ export function PurchaseOrdersTable({ onDataChanged }: PurchaseOrdersTableProps)
             />
             <Button 
               onClick={() => setIsCreateSheetOpen(true)}
-              className="bg-[#E30040] hover:bg-[#E30040]/90"
+              className="bg-primary hover:bg-primary/90"
             >
               <Plus className="h-4 w-4 mr-2" />
               New Purchase Order
@@ -347,7 +347,7 @@ export function PurchaseOrdersTable({ onDataChanged }: PurchaseOrdersTableProps)
                         <PermissionGuard permissions={["can_delete_purchase_orders", "can_manage_system", "can_manage_company"]}>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem 
-                            className="text-red-600"
+                            className="text-primary"
                             onClick={(e) => { e.stopPropagation(); handleDeleteClick(order); }}
                           >
                             <Trash2 className="h-4 w-4 mr-2" />

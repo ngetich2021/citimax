@@ -201,7 +201,7 @@ export function CreateStockCountSheet({ isOpen, onOpenChange, onStockCountCreate
                       id={`product-${product.id}`}
                       checked={selectedProducts.includes(product.id)}
                       onChange={(e) => handleProductSelection(product.id, e.target.checked)}
-                      className="h-4 w-4 text-[#E30040] border-gray-300 rounded focus:ring-[#E30040]"
+                      className="h-4 w-4 text-[#1E2764] border-gray-300 rounded focus:ring-[#1E2764]"
                     />
                     <label
                       htmlFor={`product-${product.id}`}

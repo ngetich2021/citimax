@@ -1052,7 +1052,7 @@ export function CreateCustomerModal({
             <Button
               onClick={handleSubmit}
               disabled={isSubmitting || authLoading}
-              className="bg-[#E30040] hover:bg-[#E30040]/90 text-white"
+              className="bg-primary hover:bg-primary/90 text-white"
             >
               {isSubmitting ? (
                 <>

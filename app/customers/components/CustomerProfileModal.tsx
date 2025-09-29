@@ -200,19 +200,19 @@ export function CustomerProfileModal({
                   {/* Customer Metrics */}
                   <div className="grid grid-cols-3 gap-4 pt-4 border-t">
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-[#E30040]">
+                      <div className="text-2xl font-bold text-[primary]">
                         {customerProfile?.total_orders || customer?.total_orders || 0}
                       </div>
                       <div className="text-xs text-gray-500">Total Orders</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-[#E30040]">
+                      <div className="text-2xl font-bold text-[primary]">
                         KES {(customerProfile?.total_spend || customer?.total_spend || 0).toLocaleString()}
                       </div>
                       <div className="text-xs text-gray-500">Total Spend</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-[#E30040]">
+                      <div className="text-2xl font-bold text-[primary]">
                         {customerProfile?.avg_order_value ? `KES ${customerProfile.avg_order_value.toLocaleString()}` : "N/A"}
                       </div>
                       <div className="text-xs text-gray-500">Avg Order</div>
@@ -428,7 +428,7 @@ export function CustomerProfileModal({
               Close
             </Button>
             <PermissionGuard permissions={["can_update_customers", "can_manage_system", "can_manage_company"]}>
-              <Button onClick={() => onEdit?.(customerProfile as Customer || customer)} className="bg-[#E30040] hover:bg-[#E30040]/90">
+              <Button onClick={() => onEdit?.(customerProfile as Customer || customer)} className="bg-[primary] hover:bg-[primary]/90">
                 <Edit className="mr-2 h-4 w-4" />
                 Edit Customer
               </Button>

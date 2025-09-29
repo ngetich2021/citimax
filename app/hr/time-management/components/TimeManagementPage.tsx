@@ -119,7 +119,7 @@ export function TimeManagementPage() {
               <h1 className="text-3xl font-bold tracking-tight">Time Management</h1>
               <p className="text-muted-foreground">Track and manage employee working hours and attendance</p>
             </div>
-            <Button onClick={() => setCreateSheetOpen(true)}>Add Time Entry</Button>
+            {/* <Button onClick={() => setCreateSheetOpen(true)}>Add Time Entry</Button> */}
           </div>
         </div>
 
@@ -150,12 +150,12 @@ export function TimeManagementPage() {
         />
 
         {/* View Sheet */}
-        <ViewTimeEntrySheet
+        {/* <ViewTimeEntrySheet
           open={viewSheetOpen}
           onOpenChange={setViewSheetOpen}
           timeEntry={selectedTimeEntry}
           onEdit={handleEditTimeEntry}
-        />
+        /> */}
 
         {/* Edit Sheet */}
         <EditTimeEntrySheet

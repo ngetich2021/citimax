@@ -53,7 +53,7 @@ export default function OrderDetailsPage({ params }: { params: Promise<{ id: str
 
   if (error) {
     return (
-      <div className="flex items-center justify-center h-screen text-red-500">
+      <div className="flex items-center justify-center h-screen text-primary">
         <p>{error}</p>
       </div>
     )

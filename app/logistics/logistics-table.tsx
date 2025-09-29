@@ -266,7 +266,7 @@ export function LogisticsTable() {
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="default" size="sm" className="bg-[#E30040] hover:bg-[#E30040]/90">
+                        <Button variant="default" size="sm" className="bg-[#1E2764] hover:bg-[#1E2764]/90">
                           <CheckSquare className="mr-2 h-4 w-4" />
                           {selectedLogistics.length} Selected
                         </Button>
@@ -298,7 +298,7 @@ export function LogisticsTable() {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onClick={() => handleBulkAction("delete")}
-                      className="text-red-600 focus:text-red-600"
+                      className="text-primary focus:text-primary"
                     >
                       <Trash2 className="mr-2 h-4 w-4" />
                       Delete Selected
@@ -311,7 +311,7 @@ export function LogisticsTable() {
               variant="outline"
               size="sm"
               onClick={() => setIsAddLogisticsOpen(true)}
-              className="border-[#E30040] text-[#E30040] hover:bg-[#E30040]/10"
+              className="border-[#1E2764] text-[#1E2764] hover:bg-[#1E2764]/10"
             >
               <TruckIcon className="mr-2 h-4 w-4" />
               Add Delivery
@@ -365,8 +365,8 @@ export function LogisticsTable() {
                 : paginatedLogistics.map((entry) => (
                     <TableRow
                       key={entry.id}
-                      className={`hover:bg-[#E30040]/5 transition-colors duration-200 cursor-pointer ${
-                        selectedLogistics.includes(entry.id) ? "bg-[#E30040]/10" : ""
+                      className={`hover:bg-[#1E2764]/5 transition-colors duration-200 cursor-pointer ${
+                        selectedLogistics.includes(entry.id) ? "bg-[#1E2764]/10" : ""
                       }`}
                       onClick={() => handleRowClick(entry.id)}
                     >
@@ -462,7 +462,7 @@ export function LogisticsTable() {
               size="sm"
               onClick={() => setCurrentPage((old) => Math.max(old - 1, 1))}
               disabled={currentPage === 1}
-              className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+              className="border-gray-200 hover:bg-[#1E2764]/10 hover:text-[#1E2764] hover:border-[#1E2764]"
             >
               <ChevronLeft className="h-4 w-4" />
               Previous
@@ -475,7 +475,7 @@ export function LogisticsTable() {
               size="sm"
               onClick={() => setCurrentPage((old) => Math.min(old + 1, totalPages || 1))}
               disabled={currentPage === totalPages || totalPages === 0}
-              className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+              className="border-gray-200 hover:bg-[#1E2764]/10 hover:text-[#1E2764] hover:border-[#1E2764]"
             >
               Next
               <ChevronRight className="h-4 w-4" />

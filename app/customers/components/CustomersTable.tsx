@@ -139,7 +139,7 @@ export function CustomersTable({
             <Button 
               onClick={onCreateNew} 
               variant="outline"
-              className="border-[#E30040] text-[#E30040] bg-white hover:bg-[#E30040]/10"
+              className="border-[primary] text-[primary] bg-white hover:bg-[primary]/10"
             >
               <UserPlus className="mr-2 h-4 w-4" />
               Add Customer
@@ -176,7 +176,7 @@ export function CustomersTable({
               <TableRow>
                 <TableCell colSpan={8} className="h-24 text-center">
                   <div className="flex items-center justify-center space-x-2">
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#E30040]"></div>
+                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
                     <span>Loading customers...</span>
                   </div>
                 </TableCell>
@@ -195,7 +195,7 @@ export function CustomersTable({
                         onClick={onCreateNew} 
                         size="sm"
                         variant="outline"
-                        className="border-[#E30040] text-[#E30040] bg-white hover:bg-[#E30040]/10"
+                        className="border-primary text-primary bg-white hover:bg-primary/10"
                       >
                         <UserPlus className="mr-2 h-4 w-4" />
                         Add Customer
@@ -215,7 +215,7 @@ export function CustomersTable({
                 >
                   <TableCell className="font-medium">
                     <div className="flex flex-col">
-                      <span className="text-sm font-semibold text-[#E30040]">
+                      <span className="text-sm font-semibold text-primary">
                         {customer.customer_number || "N/A"}
                       </span>
                     </div>
@@ -307,7 +307,7 @@ export function CustomersTable({
             size="sm"
             onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
             disabled={currentPage === 1}
-            className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+            className="border-gray-200 hover:bg-[primary]/10 hover:text-[primary] hover:border-[primary]"
           >
             <ChevronLeft className="h-4 w-4" />
             Previous
@@ -320,7 +320,7 @@ export function CustomersTable({
             size="sm"
             onClick={() => onPageChange(Math.min(currentPage + 1, totalPages || 1))}
             disabled={currentPage === totalPages || totalPages === 0}
-            className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+            className="border-gray-200 hover:bg-[primary]/10 hover:text-[primary] hover:border-[primary]"
           >
             Next
             <ChevronRight className="h-4 w-4" />

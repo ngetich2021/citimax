@@ -153,7 +153,7 @@ const signupFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfDiDahIMbcr_Gcl
           <h2 className="mt-6 text-3xl font-bold tracking-tight text-gray-900">Welcome back</h2>
           {/* <p className="mt-2 text-sm text-gray-600">
             Don't have an account?{" "}
-            <Link href={signupFormUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-pink-600 hover:text-pink-500">
+            <Link href={signupFormUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:text-primary/80">
               Sign up for free
             </Link>
           </p> */}
@@ -163,7 +163,7 @@ const signupFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfDiDahIMbcr_Gcl
         <Card>
           <CardHeader className="text-center">
             <CardTitle className="flex items-center justify-center gap-2">
-              <Lock className="h-5 w-5 text-pink-600" />
+              <Lock className="h-5 w-5 text-blue-600" />
               Sign In
             </CardTitle>
             <CardDescription>Enter your credentials to access your account</CardDescription>
@@ -218,7 +218,7 @@ const signupFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfDiDahIMbcr_Gcl
                     type="button"
                     onClick={handleForgotPassword}
                     disabled={isResetting}
-                    className="font-medium text-pink-600 hover:text-pink-500 disabled:opacity-50"
+                    className="font-medium text-blue-600 hover:text-blue-500 disabled:opacity-50"
                   >
                     {isResetting ? "Sending..." : "Forgot your password?"}
                   </button>

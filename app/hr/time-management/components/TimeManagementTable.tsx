@@ -124,7 +124,7 @@ export function TimeManagementTable({
               variant="outline"
               size="sm"
               onClick={onCreateNew}
-              className="border-[#E30040] text-[#E30040] hover:bg-[#E30040]/10"
+              className="border-[#1E2764] text-[#1E2764] hover:bg-[#1E2764]/10"
             >
               <Plus className="mr-2 h-4 w-4" />
               Add Time Entry
@@ -157,7 +157,7 @@ export function TimeManagementTable({
               <TableRow>
                 <TableCell colSpan={7} className="h-24 text-center">
                   <div className="flex items-center justify-center space-x-2">
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#E30040]"></div>
+                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#1E2764]"></div>
                     <span>Loading time entries...</span>
                   </div>
                 </TableCell>
@@ -181,7 +181,7 @@ export function TimeManagementTable({
                   >
                     <TableCell className="font-medium">
                       <div className="flex flex-col">
-                        <span className="text-sm font-semibold text-[#E30040]">
+                        <span className="text-sm font-semibold text-[#1E2764]">
                           {entry.employee}
                         </span>
                       </div>
@@ -249,7 +249,7 @@ export function TimeManagementTable({
               size="sm"
               onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
               disabled={currentPage === 1}
-              className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+              className="border-gray-200 hover:bg-[#1E2764]/10 hover:text-[#1E2764] hover:border-[#1E2764]"
             >
               <ChevronLeft className="h-4 w-4" />
               Previous
@@ -262,7 +262,7 @@ export function TimeManagementTable({
               size="sm"
               onClick={() => onPageChange(Math.min(currentPage + 1, totalPages || 1))}
               disabled={currentPage === totalPages || totalPages === 0}
-              className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+              className="border-gray-200 hover:bg-[#1E2764]/10 hover:text-[#1E2764] hover:border-[#1E2764]"
             >
               Next
               <ChevronRight className="h-4 w-4" />
@@ -301,7 +301,7 @@ function ActionsDropdown({
           <Edit className="h-4 w-4 mr-2" /> Edit Entry
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={onDelete} className="text-red-600 focus:text-red-600">
+        <DropdownMenuItem onClick={onDelete} className="text-primary focus:text-primary">
           <Trash2 className="h-4 w-4 mr-2" /> Delete Entry
         </DropdownMenuItem>
       </DropdownMenuContent>

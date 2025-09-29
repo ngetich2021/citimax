@@ -200,7 +200,7 @@ export function CreateCustomerSheet({ isOpen, onOpenChange, onCustomerCreated }:
             />
             <Button
               type="submit"
-              className="w-full bg-[#E30040] hover:bg-[#E30040]/90"
+              className="w-full bg-[primary] hover:bg-[primary]/90"
               disabled={isLoading || authLoading}
             >
               {isLoading ? <Spinner /> : <PlusCircle className="mr-2 h-4 w-4" />}

@@ -234,7 +234,7 @@ export function PayrollPage() {
             <CreditCard className="h-4 w-4 text-blue-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-[#E30040]">
+            <div className="text-2xl font-bold text-primary">
               {loading || !payrollSummary ? (
                 <div className="h-6 w-20 bg-gray-200 rounded animate-pulse" />
               ) : (

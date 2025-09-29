@@ -167,7 +167,7 @@ export default function CustomerSummary() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Total Customers</CardTitle>
-          <Users className="h-4 w-4 text-[#E30040]" />
+          <Users className="h-4 w-4 text-primary" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{totalCustomers}</div>
@@ -181,7 +181,7 @@ export default function CustomerSummary() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">New Customers</CardTitle>
-          <UserPlus className="h-4 w-4 text-[#E30040]" />
+          <UserPlus className="h-4 w-4 text-primary" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{newCustomers}</div>
@@ -193,7 +193,7 @@ export default function CustomerSummary() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Active Customers</CardTitle>
-          <TrendingUp className="h-4 w-4 text-[#E30040]" />
+          <TrendingUp className="h-4 w-4 text-primary" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{activeCustomers}</div>
@@ -205,7 +205,7 @@ export default function CustomerSummary() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Repeat Purchase Rate</CardTitle>
-          <Repeat2 className="h-4 w-4 text-[#E30040]" />
+          <Repeat2 className="h-4 w-4 text-primary" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{repeatPurchaseRate}%</div>

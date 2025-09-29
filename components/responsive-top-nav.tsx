@@ -43,7 +43,7 @@ export function TopNav() {
           <div className="hidden md:flex items-center space-x-6">
             {mainNavItems.map((item) => (
               <Link key={item.name} href={item.href}>
-                <span className="text-sm font-medium hover:text-pink-600 transition-colors">{item.name}</span>
+                <span className="text-sm font-medium hover:text-blue-600 transition-colors">{item.name}</span>
               </Link>
             ))}
           </div>
@@ -59,7 +59,7 @@ export function TopNav() {
               <SheetContent side="left" className="w-[300px] sm:w-[400px]">
                 <div className="py-4">
                   <Link href="/" className="flex items-center space-x-2 mb-6">
-                    <div className="w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center">
+                    <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
                       <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path
                           strokeLinecap="round"
@@ -91,7 +91,7 @@ export function TopNav() {
                         </Button>
                       </Link>
                       <Link href="/sign-up" onClick={() => setIsMobileMenuOpen(false)}>
-                        <Button className="w-full justify-center bg-pink-600 hover:bg-pink-700">Start for Free</Button>
+                        <Button className="w-full justify-center bg-blue-600 hover:bg-blue-700">Start for Free</Button>
                       </Link>
                     </div>
                   </div>
@@ -105,7 +105,7 @@ export function TopNav() {
               <Button variant="ghost">Sign In</Button>
             </Link>
             <Link href="/sign-up">
-              <Button className="bg-pink-600 hover:bg-pink-700 shadow-sm">Start for Free</Button>
+              <Button className="bg-blue-600 hover:bg-blue-700 shadow-sm">Start for Free</Button>
             </Link>
           </div>
         </div>

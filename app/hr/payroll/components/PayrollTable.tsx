@@ -134,7 +134,7 @@ export function PayrollTable({
               variant="outline"
               size="sm"
               onClick={onCreateNew}
-              className="border-[#E30040] text-[#E30040] hover:bg-[#E30040]/10"
+              className="border-primary text-primary hover:bg-primary/10"
             >
               <Plus className="mr-2 h-4 w-4" />
               New Payroll
@@ -169,7 +169,7 @@ export function PayrollTable({
               <TableRow>
                 <TableCell colSpan={9} className="h-24 text-center">
                   <div className="flex items-center justify-center space-x-2">
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#E30040]"></div>
+                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
                     <span>Loading payroll records...</span>
                   </div>
                 </TableCell>
@@ -193,7 +193,7 @@ export function PayrollTable({
                   >
                     <TableCell className="font-medium">
                       <div className="flex flex-col">
-                        <span className="text-sm font-semibold text-[#E30040]">
+                        <span className="text-sm font-semibold text-primary">
                           {record.payroll_number}
                         </span>
                         <span className="text-xs text-gray-500">

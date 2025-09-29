@@ -91,7 +91,7 @@ export function CustomerAccountsSummary({ accounts, loading }: CustomerAccountsS
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Total Accounts</CardTitle>
-          <Building className="h-4 w-4 text-[#E30040]" />
+          <Building className="h-4 w-4 text-[primary]" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{summary.totalAccounts}</div>
@@ -102,7 +102,7 @@ export function CustomerAccountsSummary({ accounts, loading }: CustomerAccountsS
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Total Credit</CardTitle>
-          <CreditCard className="h-4 w-4 text-[#E30040]" />
+          <CreditCard className="h-4 w-4 text-[primary]" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">KES {summary.totalCreditLimit.toLocaleString()}</div>
@@ -113,7 +113,7 @@ export function CustomerAccountsSummary({ accounts, loading }: CustomerAccountsS
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Avg. Credit</CardTitle>
-          <CheckCircle className="h-4 w-4 text-[#E30040]" />
+          <CheckCircle className="h-4 w-4 text-[primary]" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">KES {summary.averageCreditLimit.toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
@@ -124,7 +124,7 @@ export function CustomerAccountsSummary({ accounts, loading }: CustomerAccountsS
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Total Turnover</CardTitle>
-          <TrendingUp className="h-4 w-4 text-[#E30040]" />
+          <TrendingUp className="h-4 w-4 text-[primary]" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">KES {summary.totalAnnualTurnover.toLocaleString()}</div>

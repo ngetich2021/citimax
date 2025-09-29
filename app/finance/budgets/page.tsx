@@ -515,7 +515,7 @@ export default function BudgetsPage() {
                             <Edit className="mr-2 h-4 w-4" />
                             Edit Budget
                           </DropdownMenuItem>
-                          <DropdownMenuItem className="text-red-600">
+                          <DropdownMenuItem className="text-primary">
                             <Trash2 className="mr-2 h-4 w-4" />
                             Delete
                           </DropdownMenuItem>

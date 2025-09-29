@@ -40,7 +40,7 @@ const features = [
     icon: Users,
     image: "https://images.unsplash.com/photo-1747660723131-e46a1776da45?q=80&w=2340&auto=format&fit=crop&w=800&q=80",
     stats: "360° customer view",
-    gradient: "from-pink-500 to-pink-600",
+    gradient: "from-blue-500 to-blue-600",
   },
   {
     title: "Supply Chain & Logistics",
@@ -101,7 +101,7 @@ const cloudBenefits = [
 ]
 
 // Primary brand color - modern and appealing
-const primaryColor = "#D2092D"
+const primaryColor = "#1E2764"
 const signupFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfDiDahIMbcr_Gcl3SIJ5MLXYofSJM1ynPzutDnTwmbFd62yw/viewform?usp=dialog"
 
 export default function LandingPage() {
@@ -114,10 +114,10 @@ export default function LandingPage() {
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           {/* Floating cloud elements */}
-          <div className="absolute top-20 left-10 w-32 h-32 bg-red-50 rounded-full blur-xl animate-pulse"></div>
-          <div className="absolute top-40 right-20 w-24 h-24 bg-red-100/60 rounded-full blur-lg animate-bounce"></div>
-          <div className="absolute bottom-40 left-1/4 w-40 h-40 bg-rose-50 rounded-full blur-2xl animate-pulse"></div>
-          <div className="absolute top-1/3 right-1/3 w-28 h-28 bg-red-100/40 rounded-full blur-xl animate-bounce"></div>
+          <div className="absolute top-20 left-10 w-32 h-32 bg-blue-50 rounded-full blur-xl animate-pulse"></div>
+          <div className="absolute top-40 right-20 w-24 h-24 bg-blue-100/60 rounded-full blur-lg animate-bounce"></div>
+          <div className="absolute bottom-40 left-1/4 w-40 h-40 bg-blue-50 rounded-full blur-2xl animate-pulse"></div>
+          <div className="absolute top-1/3 right-1/3 w-28 h-28 bg-blue-100/40 rounded-full blur-xl animate-bounce"></div>
           
           {/* Grid pattern */}
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJtIDYwIDAgTCAwIDAgMCA2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDIwOTJEIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuMDUiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] opacity-20"></div>
@@ -153,10 +153,10 @@ export default function LandingPage() {
                     <nav className="grid gap-4">
                       {/* Navigation links removed */}
                       <div className="border-t border-gray-200 pt-4 mt-4">
-                        <Link href="/" className="text-gray-900 hover:text-[#D2092D] transition-colors py-2 block" onClick={() => setMobileMenuOpen(false)}>
+                        <Link href="/" className="text-gray-900 hover:text-[#1E2764] transition-colors py-2 block" onClick={() => setMobileMenuOpen(false)}>
                           Sign In
                         </Link>
-                        <Button asChild className="w-full mt-3 bg-gradient-to-r from-[#D2092D] to-red-600 hover:from-red-700 hover:to-red-800">
+                        <Button asChild className="w-full mt-3 bg-gradient-to-r from-[#1E2764] to-blue-600 hover:from-blue-700 hover:to-blue-800">
                           <a href={signupFormUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}>
                             Get Started Free
                           </a>
@@ -169,10 +169,10 @@ export default function LandingPage() {
 
               {/* Desktop Auth */}
               <div className="hidden md:flex items-center space-x-4">
-                <Link href="/" className="text-gray-900 hover:text-[#D2092D] transition-colors font-medium">
+                <Link href="/" className="text-gray-900 hover:text-[#1E2764] transition-colors font-medium">
                   Sign In
                 </Link>
-                <Button asChild className="bg-gradient-to-r from-[#D2092D] to-red-600 hover:from-red-700 hover:to-red-800 text-white border-0 shadow-lg hover:shadow-xl transition-all duration-300">
+                <Button asChild className="bg-gradient-to-r from-[#1E2764] to-blue-600 hover:from-blue-700 hover:to-blue-800 text-white border-0 shadow-lg hover:shadow-xl transition-all duration-300">
                   <a href={signupFormUrl} target="_blank" rel="noopener noreferrer">
                     Get Started Free
                   </a>
@@ -203,7 +203,7 @@ export default function LandingPage() {
 
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6">
               Transform Your Business with
-              <span className="block bg-gradient-to-r from-[#D2092D] via-red-600 to-rose-600 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-[#1E2764] via-blue-600 to-blue-700 bg-clip-text text-transparent">
                 Citimax ERP Solution
               </span>
             </h1>
@@ -216,22 +216,22 @@ export default function LandingPage() {
             {/* Social proof stats */}
             <div className="flex justify-center items-center gap-8 mb-12 text-gray-500">
               <div className="text-center">
-                <div className="text-2xl font-bold text-[#D2092D]">All-in-One</div>
+                <div className="text-2xl font-bold text-[#1E2764]">All-in-One</div>
                 <div className="text-sm">ERP Platform</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-[#D2092D]">Cloud-Based</div>
+                <div className="text-2xl font-bold text-[#1E2764]">Cloud-Based</div>
                 <div className="text-sm">Technology</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-[#D2092D]">99.9%</div>
+                <div className="text-2xl font-bold text-[#1E2764]">99.9%</div>
                 <div className="text-sm">Uptime SLA</div>
               </div>
             </div>
 
             {/* CTA Buttons */}
             <div className="flex justify-center items-center">
-              <Button asChild size="lg" className="bg-gradient-to-r from-[#D2092D] to-red-600 hover:from-red-700 hover:to-red-800 text-white border-0 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 px-8 py-4 text-lg font-semibold">
+              <Button asChild size="lg" className="bg-gradient-to-r from-[#1E2764] to-blue-600 hover:from-blue-700 hover:to-blue-800 text-white border-0 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 px-8 py-4 text-lg font-semibold">
                 <a href={signupFormUrl} target="_blank" rel="noopener noreferrer">
                   <Rocket className="mr-2 h-5 w-5" />
                   Start Free Trial Today
@@ -249,20 +249,20 @@ export default function LandingPage() {
         {/* Floating dashboard preview */}
         <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 hidden lg:block">
           <div className="relative w-[800px] h-[400px] bg-gray-50 backdrop-blur-md rounded-xl border border-gray-200 shadow-2xl">
-            <div className="absolute inset-4 bg-gradient-to-br from-red-50 to-rose-50 rounded-lg">
+            <div className="absolute inset-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg">
               <div className="p-6 text-gray-700 text-sm">
-                <div className="mb-4 font-semibold text-[#D2092D]">Citimax Dashboard</div>
+                <div className="mb-4 font-semibold text-[#1E2764]">Citimax Dashboard</div>
                 <div className="grid grid-cols-3 gap-4">
                   <div className="bg-white/80 rounded p-3 border border-gray-200">
-                    <div className="text-2xl font-bold text-[#D2092D]">Ksh. 2.4M</div>
+                    <div className="text-2xl font-bold text-[#1E2764]">Ksh. 2.4M</div>
                     <div className="text-xs text-gray-600">Revenue This Month</div>
                   </div>
                   <div className="bg-white/80 rounded p-3 border border-gray-200">
-                    <div className="text-2xl font-bold text-[#D2092D]">15,432</div>
+                    <div className="text-2xl font-bold text-[#1E2764]">15,432</div>
                     <div className="text-xs text-gray-600">Active Customers</div>
                   </div>
                   <div className="bg-white/80 rounded p-3 border border-gray-200">
-                    <div className="text-2xl font-bold text-[#D2092D]">94%</div>
+                    <div className="text-2xl font-bold text-[#1E2764]">94%</div>
                     <div className="text-xs text-gray-600">Customer Satisfaction</div>
                   </div>
                 </div>
@@ -353,7 +353,7 @@ export default function LandingPage() {
                       style={{ backgroundColor: primaryColor }}
                     ></div>
 
-                    <h3 className="text-lg font-bold mb-2 group-hover:text-[#E30040] transition-colors duration-300">
+                    <h3 className="text-lg font-bold mb-2 group-hover:text-[#1E2764] transition-colors duration-300">
                       {feature.title}
                     </h3>
                     <p className="text-sm text-gray-600">{feature.description}</p>
@@ -524,14 +524,14 @@ export default function LandingPage() {
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-red-50 border border-red-200 text-[#D2092D] text-sm font-semibold mb-8">
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-50 border border-blue-200 text-[#1E2764] text-sm font-semibold mb-8">
               <Rocket className="mr-2 h-4 w-4" />
               Get Started for Free
             </div>
             
             <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
               Ready to Transform Your Business?
-              <span className="block bg-gradient-to-r from-[#D2092D] to-red-600 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-[#1E2764] to-blue-600 bg-clip-text text-transparent">
                 Experience Citimax ERP
               </span>
             </h2>
@@ -542,7 +542,7 @@ export default function LandingPage() {
             </p>
             
             <div className="flex justify-center items-center mb-12">
-              <Button asChild size="lg" className="bg-gradient-to-r from-[#D2092D] to-red-600 hover:from-red-700 hover:to-red-800 text-white border-0 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 px-10 py-5 text-xl font-bold">
+              <Button asChild size="lg" className="bg-gradient-to-r from-[#1E2764] to-blue-600 hover:from-blue-700 hover:to-blue-800 text-white border-0 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 px-10 py-5 text-xl font-bold">
                 <a href={signupFormUrl} target="_blank" rel="noopener noreferrer">
                   <Rocket className="mr-3 h-6 w-6" />
                   Start Your Free Trial
@@ -552,15 +552,15 @@ export default function LandingPage() {
             
             <div className="flex justify-center items-center space-x-8 text-gray-500">
               <div className="flex items-center">
-                <Shield className="h-5 w-5 mr-2 text-[#D2092D]" />
+                <Shield className="h-5 w-5 mr-2 text-[#1E2764]" />
                 <span className="text-sm">Enterprise Security</span>
               </div>
               <div className="flex items-center">
-                <Globe className="h-5 w-5 mr-2 text-[#D2092D]" />
+                <Globe className="h-5 w-5 mr-2 text-[#1E2764]" />
                 <span className="text-sm">Global Infrastructure</span>
               </div>
               <div className="flex items-center">
-                <Star className="h-5 w-5 mr-2 text-[#D2092D]" />
+                <Star className="h-5 w-5 mr-2 text-[#1E2764]" />
                 <span className="text-sm">5-Star Support</span>
               </div>
             </div>

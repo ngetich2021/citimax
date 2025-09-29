@@ -186,7 +186,7 @@ export function ReturnPurchaseOrderSheet({ open, onOpenChange, order, onPurchase
                 </div>
                 <div className="text-right">
                   {getTotalReturned() === 0 && (
-                    <div className="text-sm text-red-600 font-medium">No Items Returned</div>
+                    <div className="text-sm text-primary font-medium">No Items Returned</div>
                   )}
                 </div>
               </div>

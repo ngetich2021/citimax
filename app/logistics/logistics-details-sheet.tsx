@@ -71,7 +71,7 @@ export function LogisticsDetailsSheet({ isOpen, onOpenChange, logisticsId }: Log
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Status</CardTitle>
-                  <TruckIcon className="h-4 w-4 text-[#E30040]" />
+                  <TruckIcon className="h-4 w-4 text-[#1E2764]" />
                 </CardHeader>
                 <CardContent>
                   <Badge className={getStatusBadgeClass(logistics.delivery_status)}>{logistics.delivery_status}</Badge>
@@ -81,7 +81,7 @@ export function LogisticsDetailsSheet({ isOpen, onOpenChange, logisticsId }: Log
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Order</CardTitle>
-                  <PackageIcon className="h-4 w-4 text-[#E30040]" />
+                  <PackageIcon className="h-4 w-4 text-[#1E2764]" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-sm font-medium">{logistics.orders?.order_number || "N/A"}</div>
@@ -91,7 +91,7 @@ export function LogisticsDetailsSheet({ isOpen, onOpenChange, logisticsId }: Log
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Delivery Date</CardTitle>
-                  <CalendarIcon className="h-4 w-4 text-[#E30040]" />
+                  <CalendarIcon className="h-4 w-4 text-[#1E2764]" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-sm font-medium">
@@ -202,7 +202,7 @@ export function LogisticsDetailsSheet({ isOpen, onOpenChange, logisticsId }: Log
             {/* Action Buttons */}
             <div className="flex justify-end space-x-2 pt-4">
               <Button variant="outline">Update Status</Button>
-              <Button className="bg-[#E30040] hover:bg-[#E30040]/90">Send Tracking</Button>
+              <Button className="bg-[#1E2764] hover:bg-[#1E2764]/90">Send Tracking</Button>
             </div>
           </div>
         ) : (

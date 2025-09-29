@@ -134,7 +134,7 @@ export function ProductDetailsSheet({ open, onOpenChange, product, onEdit }: Pro
                       </Badge>
                     )}
                     {product.is_digital && (
-                      <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white border-0 shadow-lg px-3 py-1 text-xs">
+                      <Badge className="bg-gradient-to-r from-primary to-blue-600 text-white border-0 shadow-lg px-3 py-1 text-xs">
                         <Zap className="h-3 w-3 mr-1" />
                         Digital
                       </Badge>
@@ -630,7 +630,7 @@ export function ProductDetailsSheet({ open, onOpenChange, product, onEdit }: Pro
                   onEdit(product);
                 }
               }}
-              className="bg-[#E30040] hover:bg-[#E30040]/90 text-white"
+              className="bg-[#1E2764] hover:bg-[#1E2764]/90 text-white"
             >
               <Pencil className="h-4 w-4 mr-2" />
               Edit Product

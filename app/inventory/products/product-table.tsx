@@ -314,7 +314,7 @@ export function ProductTable({
                 onClick={() => setIsCreateSheetOpen(true)}
                 variant="outline"
                 size="sm"
-                className="border-[#E30040] text-[#E30040] hover:bg-[#E30040]/10"
+                className="border-[#1E2764] text-[#1E2764] hover:bg-[#1E2764]/10"
               >
                 <Plus className="mr-2 h-4 w-4" />
                 Add Product
@@ -394,7 +394,7 @@ export function ProductTable({
                       </div>
                     </TableCell>
                     <TableCell className="font-medium">
-                      <div className="text-sm font-semibold text-[#E30040]">
+                      <div className="text-sm font-semibold text-[#1E2764]">
                         {product.product_number || "-"}
                       </div>
                     </TableCell>
@@ -464,7 +464,7 @@ export function ProductTable({
                           <PermissionGuard permissions={["can_delete_products", "can_manage_system", "can_manage_company"]}>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem 
-                              className="text-red-600"
+                              className="text-primary"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setProductToDelete(product)
@@ -525,7 +525,7 @@ export function ProductTable({
                 size="sm"
                 onClick={() => onPageChange && onPageChange(Math.max(1, pagination.current_page - 1))}
                 disabled={pagination.current_page === 1}
-                className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+                className="border-gray-200 hover:bg-[#1E2764]/10 hover:text-[#1E2764] hover:border-[#1E2764]"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Previous
@@ -538,7 +538,7 @@ export function ProductTable({
                 size="sm"
                 onClick={() => onPageChange && onPageChange(Math.min(pagination.last_page, pagination.current_page + 1))}
                 disabled={pagination.current_page === pagination.last_page}
-                className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+                className="border-gray-200 hover:bg-[#1E2764]/10 hover:text-[#1E2764] hover:border-[#1E2764]"
               >
                 Next
                 <ChevronRight className="h-4 w-4" />

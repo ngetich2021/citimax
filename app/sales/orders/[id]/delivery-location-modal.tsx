@@ -515,7 +515,7 @@ export function DeliveryLocationModal({
           
             {/* If deliveryPersons is empty but API returned something unexpected, show a warning */}
             {deliveryPersons.length === 0 && !loading && (
-              <div className="text-xs text-red-500 mt-1">
+              <div className="text-xs text-primary mt-1">
                 No delivery persons found or data shape mismatch. Check console for API response.
               </div>
             )}

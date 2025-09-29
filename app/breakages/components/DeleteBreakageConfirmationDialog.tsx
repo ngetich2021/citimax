@@ -102,7 +102,7 @@ export function DeleteBreakageConfirmationDialog({
           <AlertDialogAction
             onClick={handleDelete}
             disabled={loading}
-            className="bg-red-600 hover:bg-red-700 focus:ring-red-600"
+            className="bg-primary hover:bg-primary/90 focus:ring-primary"
           >
             {loading ? (
               <>

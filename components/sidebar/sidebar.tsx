@@ -152,7 +152,7 @@ function Sidebar() {
   if (authLoading) {
     return (
       <div className="flex items-center justify-center h-screen w-[70px] md:w-[250px] bg-white border-r border-gray-200">
-        <Loader2 className="h-8 w-8 animate-spin text-[#E30040]" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     )
   }
@@ -190,7 +190,7 @@ function Sidebar() {
                 href="/dashboard"
                 className={cn(
                   "flex items-center gap-3 px-3 py-2 rounded-md transition-colors",
-                  isActive("/dashboard") ? "bg-[#E30040] text-white" : "text-gray-700 hover:bg-gray-100",
+                  isActive("/dashboard") ? "bg-primary text-white" : "text-gray-700 hover:bg-gray-100",
                 )}
               >
                 <LayoutDashboard size={20} />
@@ -209,7 +209,7 @@ function Sidebar() {
                   onClick={() => setCrmdropdownOpen(!crmDropdownOpen)}
                   className={cn(
                     "w-full flex items-center gap-3 px-3 py-2 rounded-md transition-colors",
-                    isActive("/customers") ? "bg-[#E30040] text-white" : "text-gray-700 hover:bg-gray-100",
+                    isActive("/customers") ? "bg-primary text-white" : "text-gray-700 hover:bg-gray-100",
                   )}
                 >
                   <Users size={20} />
@@ -239,7 +239,7 @@ function Sidebar() {
                             className={cn(
                               "flex items-center gap-3 px-3 py-2 rounded-md transition-colors text-sm",
                               pathname === subItem.href
-                                ? "bg-[#E30040]/10 text-[#E30040] font-medium"
+                                ? "bg-primary/10 text-primary font-medium"
                                 : "text-gray-600 hover:bg-gray-50",
                             )}
                           >
@@ -264,7 +264,7 @@ function Sidebar() {
                   onClick={() => setSalesDropdownOpen(!salesDropdownOpen)}
                   className={cn(
                     "w-full flex items-center gap-3 px-3 py-2 rounded-md transition-colors",
-                    isActive("/sales") ? "bg-[#E30040] text-white" : "text-gray-700 hover:bg-gray-100",
+                    isActive("/sales") ? "bg-primary text-white" : "text-gray-700 hover:bg-gray-100",
                   )}
                 >
                   <ShoppingCart size={20} />
@@ -292,7 +292,7 @@ function Sidebar() {
                             className={cn(
                               "flex items-center gap-3 px-3 py-2 rounded-md transition-colors text-sm",
                               pathname === subItem.href
-                                ? "bg-[#E30040]/10 text-[#E30040] font-medium"
+                                ? "bg-primary/10 text-primary font-medium"
                                 : "text-gray-600 hover:bg-gray-50",
                             )}
                           >
@@ -316,7 +316,7 @@ function Sidebar() {
                   onClick={() => setInventoryDropdownOpen(!inventoryDropdownOpen)}
                   className={cn(
                     "w-full flex items-center gap-3 px-3 py-2 rounded-md transition-colors",
-                    isActive("/inventory") || isActive("/product-receipt") ? "bg-[#E30040] text-white" : "text-gray-700 hover:bg-gray-100",
+                    isActive("/inventory") || isActive("/product-receipt") ? "bg-primary text-white" : "text-gray-700 hover:bg-gray-100",
                   )}
                 >
                   <BarChart3 size={20} />
@@ -344,7 +344,7 @@ function Sidebar() {
                             className={cn(
                               "flex items-center gap-3 px-3 py-2 rounded-md transition-colors text-sm",
                               pathname === subItem.href
-                                ? "bg-[#E30040]/10 text-[#E30040] font-medium"
+                                ? "bg-primary/10 text-primary font-medium"
                                 : "text-gray-600 hover:bg-gray-50",
                             )}
                           >
@@ -370,7 +370,7 @@ function Sidebar() {
                   onClick={() => setHrDropdownOpen(!hrDropdownOpen)}
                   className={cn(
                     "w-full flex items-center gap-3 px-3 py-2 rounded-md transition-colors",
-                    isActive("/hr") ? "bg-[#E30040] text-white" : "text-gray-700 hover:bg-gray-100",
+                    isActive("/hr") ? "bg-primary text-white" : "text-gray-700 hover:bg-gray-100",
                   )}
                 >
                   <UserCheck size={20} />
@@ -400,7 +400,7 @@ function Sidebar() {
                             className={cn(
                               "flex items-center gap-3 px-3 py-2 rounded-md transition-colors text-sm",
                               pathname === subItem.href
-                                ? "bg-[#E30040]/10 text-[#E30040] font-medium"
+                                ? "bg-primary/10 text-primary font-medium"
                                 : "text-gray-600 hover:bg-gray-50",
                             )}
                           >
@@ -426,7 +426,7 @@ function Sidebar() {
                     href={item.href}
                     className={cn(
                       "flex items-center gap-3 px-3 py-2 rounded-md transition-colors",
-                      isActive(item.href) ? "bg-[#E30040] text-white" : "text-gray-700 hover:bg-gray-100",
+                      isActive(item.href) ? "bg-primary text-white" : "text-gray-700 hover:bg-gray-100",
                     )}
                   >
                     <item.icon size={20} />
@@ -444,7 +444,7 @@ function Sidebar() {
       >
         <Avatar className="h-9 w-9">
           <AvatarImage src="/placeholder.svg" alt="User avatar" />
-          <AvatarFallback className="bg-[#E30040]/10 text-[#E30040]">
+          <AvatarFallback className="bg-primary/10 text-primary">
             {userProfile?.first_name?.[0] || ""}
             {userProfile?.last_name?.[0] || ""}
           </AvatarFallback>

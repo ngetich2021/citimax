@@ -518,7 +518,7 @@ export function BatchTable({
                 size="sm"
                 onClick={() => onPageChange && onPageChange(Math.max(1, pagination.current_page - 1))}
                 disabled={pagination.current_page === 1}
-                className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+                className="border-gray-200 hover:bg-[#1E2764]/10 hover:text-[#1E2764] hover:border-[#1E2764]"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Previous
@@ -531,7 +531,7 @@ export function BatchTable({
                 size="sm"
                 onClick={() => onPageChange && onPageChange(Math.min(pagination.last_page, pagination.current_page + 1))}
                 disabled={pagination.current_page === pagination.last_page}
-                className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+                className="border-gray-200 hover:bg-[#1E2764]/10 hover:text-[#1E2764] hover:border-[#1E2764]"
               >
                 Next
                 <ChevronRight className="h-4 w-4" />

@@ -193,7 +193,7 @@ export default function SignUpPage() {
         return (
           <div className="space-y-4">
             <div className="text-center mb-6">
-              <Mail className="h-12 w-12 text-pink-600 mx-auto mb-3" />
+              <Mail className="h-12 w-12 text-blue-600 mx-auto mb-3" />
               <h3 className="text-xl font-semibold">Create Your Account</h3>
               <p className="text-gray-600">Start with your email and a secure password</p>
             </div>
@@ -244,7 +244,7 @@ export default function SignUpPage() {
         return (
           <div className="space-y-4">
             <div className="text-center mb-6">
-              <User className="h-12 w-12 text-pink-600 mx-auto mb-3" />
+              <User className="h-12 w-12 text-blue-600 mx-auto mb-3" />
               <h3 className="text-xl font-semibold">Personal Information</h3>
               <p className="text-gray-600">Help us personalize your experience</p>
             </div>
@@ -295,7 +295,7 @@ export default function SignUpPage() {
         return (
           <div className="space-y-4">
             <div className="text-center mb-6">
-              <Building2 className="h-12 w-12 text-pink-600 mx-auto mb-3" />
+              <Building2 className="h-12 w-12 text-blue-600 mx-auto mb-3" />
               <h3 className="text-xl font-semibold">Company Setup</h3>
               <p className="text-gray-600">Set up your company profile</p>
             </div>
@@ -409,7 +409,7 @@ export default function SignUpPage() {
           <h2 className="mt-6 text-3xl font-bold tracking-tight text-gray-900">Join Cherry CRM</h2>
           <p className="mt-2 text-sm text-gray-600">
             Already have an account?{" "}
-            <Link href="/" className="font-medium text-pink-600 hover:text-pink-500">
+            <Link href="/" className="font-medium text-blue-600 hover:text-blue-500">
               Sign in here
             </Link>
           </p>
@@ -422,12 +422,12 @@ export default function SignUpPage() {
               <div
                 key={step.number}
                 className={`flex flex-col items-center ${
-                  currentStep >= step.number ? "text-pink-600" : "text-gray-400"
+                  currentStep >= step.number ? "text-blue-600" : "text-gray-400"
                 }`}
               >
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium ${
-                    currentStep > step.number ? "bg-pink-600 text-white" : "bg-gray-200 text-gray-500"
+                    currentStep > step.number ? "bg-blue-600 text-white" : "bg-gray-200 text-gray-500"
                   }`}
                 >
                   {currentStep > step.number ? <CheckCircle className="h-4 w-4" /> : step.number}

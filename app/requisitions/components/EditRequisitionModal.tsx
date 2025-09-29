@@ -390,7 +390,7 @@ export function EditRequisitionModal({ open, onOpenChange, onSuccess, requisitio
                                       size="sm"
                                       onClick={() => addProduct(product)}
                                       disabled={product.stock_quantity <= 0}
-                                      className="bg-[#E30040] hover:bg-[#E30040]/90"
+                                      className="bg-primary hover:bg-primary/90"
                                     >
                                       <Plus className="h-4 w-4 mr-1" />
                                       Add

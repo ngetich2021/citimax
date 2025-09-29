@@ -231,7 +231,7 @@ export function OrdersTable({ initialOrders = [] }: OrdersTableProps) {
             th, td { padding: 8px; text-align: left; border-bottom: 1px solid #ddd; }
             th { background-color: #f3f4f6; font-weight: bold; }
             .header { margin-bottom: 20px; }
-            .header h1 { color: #E30040; margin-bottom: 5px; }
+            .header h1 { color: #1E2764; margin-bottom: 5px; }
             .header p { color: #666; margin-top: 0; }
             .badge {
               display: inline-block;
@@ -346,7 +346,7 @@ export function OrdersTable({ initialOrders = [] }: OrdersTableProps) {
           th, td { padding: 8px; text-align: left; border-bottom: 1px solid #ddd; }
           th { background-color: #f3f4f6; font-weight: bold; }
           .header { margin-bottom: 20px; }
-          .header h1 { color: #E30040; margin-bottom: 5px; }
+          .header h1 { color: primary; margin-bottom: 5px; }
           .header p { color: #666; margin-top: 0; }
           .badge {
             display: inline-block;
@@ -471,7 +471,7 @@ export function OrdersTable({ initialOrders = [] }: OrdersTableProps) {
           <PermissionGuard permissions={["can_delete_orders", "can_manage_system", "can_manage_company"]}>
             <DropdownMenuSeparator />
             <DropdownMenuItem 
-              className="text-red-600"
+              className="text-primary"
               onClick={(e) => { e.stopPropagation(); handleDeleteOrder(order); }}
             >
               <Trash2 className="h-4 w-4 mr-2" />
@@ -506,7 +506,7 @@ export function OrdersTable({ initialOrders = [] }: OrdersTableProps) {
               <Button 
                 variant="outline"
                 size="sm"
-                className="border-[#E30040] text-[#E30040] hover:bg-[#E30040]/10"
+                className="border-primary text-primary hover:bg-primary/10"
               >
                 <Plus className="mr-2 h-4 w-4" />
                 New Order
@@ -566,7 +566,7 @@ export function OrdersTable({ initialOrders = [] }: OrdersTableProps) {
               <TableRow>
                 <TableCell colSpan={7} className="h-24 text-center">
                   <div className="flex items-center justify-center space-x-2">
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#E30040]"></div>
+                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
                     <span>Loading orders...</span>
                   </div>
                 </TableCell>
@@ -589,7 +589,7 @@ export function OrdersTable({ initialOrders = [] }: OrdersTableProps) {
                 >
                   <TableCell className="font-medium">
                     <div className="flex flex-col">
-                      <span className="text-sm font-semibold text-[#E30040]">
+                      <span className="text-sm font-semibold text-primary">
                         {formatOrderNumber(order)}
                       </span>
                     </div>
@@ -723,7 +723,7 @@ export function OrdersTable({ initialOrders = [] }: OrdersTableProps) {
             size="sm"
             onClick={() => setCurrentPage((old) => Math.max(old - 1, 1))}
             disabled={currentPage === 1}
-            className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+            className="border-gray-200 hover:bg-[primary]/10 hover:text-[primary] hover:border-[primary]"
           >
             <ChevronLeft className="h-4 w-4" />
             Previous
@@ -736,7 +736,7 @@ export function OrdersTable({ initialOrders = [] }: OrdersTableProps) {
             size="sm"
             onClick={() => setCurrentPage((old) => Math.min(old + 1, totalPages || 1))}
             disabled={currentPage === totalPages || totalPages === 0}
-            className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+            className="border-gray-200 hover:bg-[primary]/10 hover:text-[primary] hover:border-[primary]"
           >
             Next
             <ChevronRight className="h-4 w-4" />

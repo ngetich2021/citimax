@@ -144,7 +144,7 @@ export default function SetPasswordPage() {
         <Card>
           <CardHeader className="text-center">
             <CardTitle className="flex items-center justify-center gap-2">
-              <Lock className="h-5 w-5 text-pink-600" />
+              <Lock className="h-5 w-5 text-blue-600" />
               Set Password
             </CardTitle>
             <CardDescription>Enter your new password below</CardDescription>

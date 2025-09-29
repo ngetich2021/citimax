@@ -68,7 +68,7 @@ export default function AdditionalPricing() {
               className="bg-white p-8 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-shadow duration-300"
             >
               <div className="flex items-center mb-4">
-                <div className="p-2 bg-red-100 rounded-lg mr-4">
+                <div className="p-2 bg-blue-100 rounded-lg mr-4">
                   <svg
                     className="w-6 h-6 text-[#ff3366]"
                     fill="none"

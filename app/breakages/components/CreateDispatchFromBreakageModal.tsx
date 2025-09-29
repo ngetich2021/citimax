@@ -556,7 +556,7 @@ export function CreateDispatchFromBreakageModal({
             <Button 
               onClick={handleSubmit} 
               disabled={loading || formData.items.length === 0}
-              className="bg-[#E30040] hover:bg-[#E30040]/90"
+              className="bg-[#1E2764] hover:bg-[#1E2764]/90"
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />

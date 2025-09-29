@@ -74,7 +74,7 @@ export function TopNav() {
             placeholder="Search customers, orders, products..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 pr-4 py-2 w-full border-gray-300 focus:border-[#E30040] focus:ring-[#E30040]"
+            className="pl-10 pr-4 py-2 w-full border-gray-300 focus:border-[#1E2764] focus:ring-[#1E2764]"
             disabled={authLoading || isSigningOut}
           />
         </form>
@@ -92,7 +92,7 @@ export function TopNav() {
         >
           <Bell className="h-5 w-5 text-gray-600" />
           {/* Notification badge */}
-          <span className="absolute -top-1 -right-1 h-4 w-4 bg-[#E30040] text-white text-xs rounded-full flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 h-4 w-4 bg-[#1E2764] text-white text-xs rounded-full flex items-center justify-center">
             3
           </span>
         </Button>
@@ -103,10 +103,10 @@ export function TopNav() {
             <button className="flex items-center gap-3 hover:bg-gray-50 rounded-lg p-2 transition-colors disabled:opacity-50">
               <Avatar className="h-8 w-8">
                 <AvatarImage
-                  src={userProfile?.avatar_url || undefined} // Pass undefined if null to let fallback show
+                  src={undefined} // No avatar URL available, fallback will show
                   alt={userProfile?.first_name || "User"}
                 />
-                <AvatarFallback className="bg-[#E30040]/10 text-[#E30040] font-semibold">
+                <AvatarFallback className="bg-[#1E2764]/10 text-[#1E2764] font-semibold">
                   {getInitials(userProfile?.first_name ?? undefined, userProfile?.last_name ?? undefined)}
                 </AvatarFallback>
               </Avatar>
@@ -144,7 +144,7 @@ export function TopNav() {
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              className="flex items-center gap-2 cursor-pointer text-red-600 hover:!text-red-700 focus:!text-red-700"
+              className="flex items-center gap-2 cursor-pointer text-blue-600 hover:!text-blue-700 focus:!text-blue-700"
               onClick={handleSignOut}
               disabled={isSigningOut}
             >

@@ -68,7 +68,7 @@ export function DeleteInvoiceConfirmationDialog({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center space-x-2">
-              <AlertTriangle className="h-5 w-5 text-red-500" />
+              <AlertTriangle className="h-5 w-5 text-primary" />
               <span>Cannot Delete Invoice</span>
             </AlertDialogTitle>
             <AlertDialogDescription>
@@ -103,7 +103,7 @@ export function DeleteInvoiceConfirmationDialog({
           <AlertDialogAction
             onClick={handleDelete}
             disabled={loading}
-            className="bg-red-600 hover:bg-red-700 focus:ring-red-600"
+            className="bg-primary hover:bg-primary/90 focus:ring-primary"
           >
             {loading ? (
               <>

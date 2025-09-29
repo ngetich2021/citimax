@@ -222,7 +222,7 @@ export function EmployeesPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Employees</CardTitle>
-            <Users className="h-4 w-4 text-[#E30040]" />
+            <Users className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{employeeStats.total_employees}</div>
@@ -233,7 +233,7 @@ export function EmployeesPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Active Employees</CardTitle>
-            <UserCheck className="h-4 w-4 text-[#E30040]" />
+            <UserCheck className="h-4 w-4 text-[#1E2764]" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{employeeStats.active_employees}</div>
@@ -244,7 +244,7 @@ export function EmployeesPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Departments</CardTitle>
-            <Briefcase className="h-4 w-4 text-[#E30040]" />
+            <Briefcase className="h-4 w-4 text-[#1E2764]" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{employeeStats.departments_count}</div>
@@ -255,7 +255,7 @@ export function EmployeesPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Positions</CardTitle>
-            <Users className="h-4 w-4 text-[#E30040]" />
+            <Users className="h-4 w-4 text-[#1E2764]" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{employeeStats.positions_count}</div>

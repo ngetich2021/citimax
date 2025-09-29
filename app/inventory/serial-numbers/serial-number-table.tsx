@@ -145,7 +145,7 @@ export function SerialNumberTable({
               variant="outline"
               size="sm"
               onClick={onAddSerialNumber}
-              className="border-[#E30040] text-[#E30040] hover:bg-[#E30040]/10"
+              className="border-[#1E2764] text-[#1E2764] hover:bg-[#1E2764]/10"
             >
               <Plus className="mr-2 h-4 w-4" />
               Add Serial Number
@@ -178,7 +178,7 @@ export function SerialNumberTable({
               <TableRow>
                 <TableCell colSpan={7} className="h-24 text-center">
                   <div className="flex items-center justify-center space-x-2">
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#E30040]"></div>
+                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#1E2764]"></div>
                     <span>Loading serial numbers...</span>
                   </div>
                 </TableCell>
@@ -262,7 +262,7 @@ export function SerialNumberTable({
                           <DropdownMenuSeparator />
                           <DropdownMenuItem 
                             onClick={() => handleDeleteSerialNumber(serialNumber)}
-                            className="text-red-600 focus:text-red-600"
+                            className="text-primary focus:text-primary"
                           >
                             <Trash2 className="h-4 w-4 mr-2" /> Delete
                           </DropdownMenuItem>
@@ -304,7 +304,7 @@ export function SerialNumberTable({
               size="sm"
               onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
               disabled={currentPage === 1}
-              className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+              className="border-gray-200 hover:bg-[#1E2764]/10 hover:text-[#1E2764] hover:border-[#1E2764]"
             >
               <ChevronLeft className="h-4 w-4" />
               Previous
@@ -317,7 +317,7 @@ export function SerialNumberTable({
               size="sm"
               onClick={() => onPageChange(Math.min(currentPage + 1, totalPages || 1))}
               disabled={currentPage === totalPages || totalPages === 0}
-              className="border-gray-200 hover:bg-[#E30040]/10 hover:text-[#E30040] hover:border-[#E30040]"
+              className="border-gray-200 hover:bg-[#1E2764]/10 hover:text-[#1E2764] hover:border-[#1E2764]"
             >
               Next
               <ChevronRight className="h-4 w-4" />

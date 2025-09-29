@@ -58,7 +58,7 @@ export default function PlanCard({plan}: PlanProps) {
 
             <a
                 href="#"
-                className={`block w-full text-center py-3 rounded-lg font-bold text-lg transition-all duration-300 bg-[#ff3366] text-white hover:bg-red-700`}
+                className={`block w-full text-center py-3 rounded-lg font-bold text-lg transition-all duration-300 bg-[#1E2764] text-white hover:bg-blue-700`}
             >
                 Select Plan
             </a>

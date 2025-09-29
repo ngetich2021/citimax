@@ -79,8 +79,8 @@ export function EmployeePayrollTable({ items }: EmployeePayrollTableProps) {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-[#E30040]/10 rounded-full flex items-center justify-center">
-                        <User className="h-4 w-4 text-[#E30040]" />
+                      <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                        <User className="h-4 w-4 text-primary" />
                       </div>
                       <div>
                         <div className="font-medium text-sm">
@@ -114,7 +114,7 @@ export function EmployeePayrollTable({ items }: EmployeePayrollTableProps) {
                   <TableCell>
                     {formatCurrency(parseFloat(item.total_deductions))}
                   </TableCell>
-                  <TableCell className="font-bold text-[#E30040]">
+                  <TableCell className="font-bold text-primary">
                     {formatCurrency(parseFloat(item.net_pay))}
                   </TableCell>
                   <TableCell className="text-right">
@@ -287,7 +287,7 @@ export function EmployeePayrollTable({ items }: EmployeePayrollTableProps) {
           </div>
           <div>
             <div className="text-gray-600">Total Net Pay</div>
-            <div className="font-bold text-lg text-[#E30040]">
+            <div className="font-bold text-lg text-primary">
               {formatCurrency(
                 items.reduce((sum, item) => sum + parseFloat(item.net_pay), 0)
               )}

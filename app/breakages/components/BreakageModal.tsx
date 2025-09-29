@@ -146,7 +146,7 @@ export function BreakageModal({
                       </h4>
                       <div className="flex items-center space-x-3">
                         <Avatar className="h-8 w-8">
-                          <AvatarFallback className="bg-[#E30040]/10 text-[#E30040] text-sm">
+                          <AvatarFallback className="bg-[#1E2764]/10 text-[#1E2764] text-sm">
                             {currentBreakage.reporter?.first_name?.[0] || 'U'}
                             {currentBreakage.reporter?.last_name?.[0] || 'N'}
                           </AvatarFallback>
@@ -309,7 +309,7 @@ export function BreakageModal({
                       onEditBreakage(currentBreakage);
                     }
                   }}
-                  className="bg-[#E30040] hover:bg-[#E30040]/90"
+                  className="bg-[#1E2764] hover:bg-[#1E2764]/90"
                 >
                   <Edit className="h-4 w-4 mr-1" />
                   Edit

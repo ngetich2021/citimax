@@ -131,7 +131,7 @@ export function RequisitionsTable({
               variant="outline"
               size="sm"
               onClick={onCreateNew}
-              className="border-[#E30040] text-[#E30040] hover:bg-[#E30040]/10"
+              className="border-primary text-primary hover:bg-primary/10"
             >
               <Plus className="mr-2 h-4 w-4" />
               Create Requisition
@@ -165,7 +165,7 @@ export function RequisitionsTable({
               <TableRow>
                 <TableCell colSpan={8} className="h-24 text-center">
                   <div className="flex items-center justify-center space-x-2">
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#E30040]"></div>
+                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
                     <span>Loading requisitions...</span>
                   </div>
                 </TableCell>
@@ -189,7 +189,7 @@ export function RequisitionsTable({
                   >
                     <TableCell className="font-medium">
                       <div className="flex flex-col">
-                        <span className="text-sm font-semibold text-[#E30040]">
+                        <span className="text-sm font-semibold text-primary">
                           {requisition.requisition_number}
                         </span>
                         {requisition.notes && (

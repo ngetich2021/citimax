@@ -153,7 +153,7 @@ export function ApproveRequisitionModal({
                     <Label className="text-sm font-medium">Requester</Label>
                     <div className="flex items-center space-x-3 mt-1">
                       <Avatar className="h-8 w-8">
-                        <AvatarFallback className="bg-[#E30040]/10 text-[#E30040] text-sm">
+                        <AvatarFallback className="bg-primary/10 text-primary text-sm">
                           {requisition.requester.first_name[0]}
                           {requisition.requester.last_name[0]}
                         </AvatarFallback>
