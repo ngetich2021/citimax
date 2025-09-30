@@ -58,7 +58,7 @@ import {
 
 // Define local Order interface that extends the imported Order type
 interface ExtendedOrder extends Order {
-  tracking_number?: string;
+  tracking_number?: string | null;
   final_amount?: number;
   order_items?: any[];
 }
@@ -159,7 +159,16 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
         return
       }
 
-      setCustomer(customerData)
+      // Transform the API data to match our Customer type
+      const transformedCustomer: Customer = {
+        ...customerData,
+        notes: Array.isArray(customerData.notes) ? customerData.notes : undefined,
+        activities: Array.isArray(customerData.activities) ? customerData.activities : undefined,
+        orders: Array.isArray(customerData.orders) ? customerData.orders : undefined,
+        payments: Array.isArray(customerData.payments) ? customerData.payments : undefined,
+      }
+      
+      setCustomer(transformedCustomer)
       setEditableName(customerData.name)
       setEditableEmail(customerData.email || "")
       setEditablePhone(customerData.phone || "")
@@ -168,17 +177,18 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
       setEditableCountry(customerData.country || "")
       setEditablePostalCode(customerData.postal_code || "")
       // Set tags from customer data if available
-      setEditableTags(customerData.tags ? customerData.tags.join(", ") : "")
+      setEditableTags(customerData.tags ? 
+        (Array.isArray(customerData.tags) ? customerData.tags.join(", ") : customerData.tags) : "")
       
       // Populate notes, activities, orders, and payments from the fetched profile data
-      setCustomerNotes(customerData.notes || [])
-      setCustomerActivities(customerData.activities || [])
+      setCustomerNotes(Array.isArray(customerData.notes) ? customerData.notes : [])
+      setCustomerActivities(Array.isArray(customerData.activities) ? customerData.activities : [])
       
       // Transform orders to include required properties for ExtendedOrder
       setCustomerOrders(
         (customerData.orders || []).map(order => ({
           ...order,
-          tracking_number: (order as any).tracking_number || '',
+          tracking_number: (order as any).tracking_number || null,
           final_amount: (order as any).final_amount || (order as any).amount || 0,
           order_items: (order as any).order_items || []
         }))
@@ -726,7 +736,7 @@ export function CustomerProfile({ customerId, isOpen, onClose }: CustomerProfile
                     </div>
                   ) : customer.tags && customer.tags.length > 0 ? (
                     <div className="flex flex-wrap gap-2">
-                      {customer.tags.map((tag) => (
+                      {(Array.isArray(customer.tags) ? customer.tags : [customer.tags]).map((tag) => (
                         <Badge
                           key={tag}
                           variant="outline"
