@@ -269,23 +269,56 @@ export async function createCustomer(
   try {
     const { ...dataToSend } = customerData;
     
+    const finalPayload = {
+      ...dataToSend,
+      tags: customerData.tags || null,
+    };
+    
     const response = await apiCall<{
-      message: any
-      status: string; customer: Customer 
+      message?: any
+      status: string; 
+      customer?: Customer;
+      customers?: Customer[];
 }>(
       "/customers",
       "POST",
-      {
-        ...dataToSend,
-        // Ensure tags are sent as an array or null
-        tags: customerData.tags || null,
-      },
+      finalPayload,
       true,
     )
-    if (response.status === "success" && response.customer) {
-      return {
-        ...response.customer,
     
+    // Handle both possible response formats
+    if (response.status === "success") {
+      let customerData: Customer | null = null;
+      
+      // Check if response has a single customer object
+      if (response.customer) {
+        customerData = response.customer;
+      }
+      // Check if response has customers array (actual API format)
+      else if (response.customers && Array.isArray(response.customers) && response.customers.length > 0) {
+        customerData = response.customers[0]; // Take the first (and likely only) customer
+      }
+      
+      if (customerData) {
+        const processedCustomer = {
+          ...customerData,
+          // Ensure proper data types
+          total_spend: String(customerData.total_spend || "0"),
+          total_orders: Number(customerData.total_orders || 0),
+          loyalty_points: Number(customerData.loyalty_points || 0),
+          tags: Array.isArray(customerData.tags)
+            ? customerData.tags
+            : typeof customerData.tags === "string"
+              ? customerData.tags
+                  .split(",")
+                  .map((tag: string) => tag.trim())
+                  .filter((tag: string) => tag !== "")
+              : [],
+        };
+        
+        return processedCustomer;
+      } else {
+        throw new Error("No customer data returned from API")
       }
     } else {
       throw new Error(typeof response.message === "string" ? response.message : "Failed to create customer.")
@@ -293,6 +326,7 @@ export async function createCustomer(
   } catch (error: any) {
     // Handle specific role-related errors from the API
     if (error.message && error.message.includes("role")) {
+      // Role-related error
     }
     throw new Error(`Failed to create customer: ${error.message || "Unknown error"}`)
   }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   Sheet,
   SheetContent,
@@ -29,6 +29,7 @@ import {
   CreditCard
 } from "lucide-react";
 import { type Customer, createCustomer } from "@/lib/customers";
+import { type CreateCustomerAccountPayload } from "@/lib/customer-accounts";
 
 interface CreateCustomerModalProps {
   open: boolean;
@@ -70,6 +71,7 @@ export function CreateCustomerModal({
   
   // Payment method
   const [paymentMethod, setPaymentMethod] = useState("cash");
+  const paymentMethodRef = useRef("cash");
   
   // Credit account fields (only shown if payment method is credit)
   const [creditRequired, setCreditRequired] = useState("");
@@ -109,6 +111,7 @@ export function CreateCustomerModal({
     
     // Reset payment method
     setPaymentMethod("cash");
+    paymentMethodRef.current = "cash";
     
     // Remove documents reset
     // Reset credit account fields
@@ -184,56 +187,80 @@ export function CreateCustomerModal({
     if (!validateForm()) return;
 
     setIsSubmitting(true);
+    
+    // Capture ALL current state values at the time of submission to avoid closure issues
+    // Use ref for payment method to ensure we get the most up-to-date value
+    const submissionData = {
+      currentPaymentMethod: paymentMethodRef.current,
+      currentCustomerType: customerType,
+      currentName: name,
+      currentPhone: phone,
+      currentEmail: email,
+      currentAddress: address,
+      currentCity: city,
+      currentState: state,
+      currentCountry: country,
+      currentPostalCode: postalCode,
+      currentPreferredCommunication: preferredCommunication,
+      currentNotes: notes,
+      currentTags: tags,
+      currentBusinessName: businessName,
+      currentNatureOfBusiness: natureOfBusiness,
+      currentPinNumber: pinNumber,
+      currentContactPersonName: contactPersonName,
+      currentContactPersonPhone: contactPersonPhone,
+      currentContactPersonEmail: contactPersonEmail
+    };
+    
+
+
     try {
       // Convert tags string to array
-      const tagsArray = tags
+      const tagsArray = submissionData.currentTags
         .split(",")
         .map(tag => tag.trim())
         .filter(tag => tag !== "");
 
       // Prepare customer data based on customer type
       let customerData: any = {
-        name: name.trim(),
-        email: email.trim() || null,
-        phone: phone.trim() || null,
-        address: address.trim() || null,
-        city: city.trim() || null,
-        state: state.trim() || null,
-        country: country.trim() || null,
-        postal_code: postalCode.trim() || null,
-        customer_type: customerType || null,
-        preferred_communication_channel: preferredCommunication || null,
+        name: submissionData.currentName.trim(),
+        email: submissionData.currentEmail.trim() || null,
+        phone: submissionData.currentPhone.trim() || null,
+        address: submissionData.currentAddress.trim() || null,
+        city: submissionData.currentCity.trim() || null,
+        state: submissionData.currentState.trim() || null,
+        country: submissionData.currentCountry.trim() || null,
+        postal_code: submissionData.currentPostalCode.trim() || null,
+        customer_type: submissionData.currentCustomerType || null,
+        preferred_communication_channel: submissionData.currentPreferredCommunication || null,
         last_contact_date: null,
-        notes: notes.trim() || null,
+        notes: submissionData.currentNotes.trim() || null,
         tags: tagsArray.length > 0 ? tagsArray : null,
-        payment_method: paymentMethod,
-        // Remove documents from the payload
+        payment_method: submissionData.currentPaymentMethod,
       };
 
+
+
       // Add company-specific fields if customer is a company
-      if (customerType === "company") {
+      if (submissionData.currentCustomerType === "company") {
         customerData = {
           ...customerData,
-          business_name: businessName.trim() || null,
-          nature_of_business: natureOfBusiness.trim() || null,
-          pin_number: pinNumber.trim() || null,
-          contact_person_name: contactPersonName.trim() || null,
-          contact_person_phone: contactPersonPhone.trim() || null,
-          contact_person_email: contactPersonEmail.trim() || null,
+          business_name: submissionData.currentBusinessName.trim() || null,
+          nature_of_business: submissionData.currentNatureOfBusiness.trim() || null,
+          pin_number: submissionData.currentPinNumber.trim() || null,
+          contact_person_name: submissionData.currentContactPersonName.trim() || null,
+          contact_person_phone: submissionData.currentContactPersonPhone.trim() || null,
+          contact_person_email: submissionData.currentContactPersonEmail.trim() || null,
         };
       }
 
       const newCustomer = await createCustomer(customerData);
-
-      // Remove document upload
-      // await uploadCustomerDocuments(newCustomer.id);
+      
 
       // If payment method is credit, create customer account
-      if (paymentMethod === "credit") {
+      if (submissionData.currentPaymentMethod === "credit") {
         await createCustomerAccount(newCustomer.id);
-      }
-
-      toast({
+      }      toast({
         title: "Success!",
         description: "Customer created successfully",
       });
@@ -242,6 +269,10 @@ export function CreateCustomerModal({
       onOpenChange(false);
       onSuccess();
     } catch (error: any) {
+      console.error("Error in handleSubmit:", error);
+      console.error("Error message:", error.message);
+      console.error("Error stack:", error.stack);
+      
       toast({
         title: "Error",
         description: error.message || "Failed to create customer",
@@ -254,9 +285,8 @@ export function CreateCustomerModal({
 
   const createCustomerAccount = async (customerId: string) => {
     try {
-      // This would be an API call to create the customer account
-      // For now, we'll just log the data that would be sent
-      console.log("Creating customer account with data:", {
+      // Transform the data to match the API interface
+      const accountData = {
         customer_id: customerId,
         certificate_of_incorporation_number: certificateOfIncorporationNumber || null,
         company_type: companyType || null,
@@ -265,17 +295,56 @@ export function CreateCustomerModal({
         credit_period_required: creditPeriodRequired || null,
         currently_defaulted: currentlyDefaulted,
         credit_terms: creditTerms || null,
-        directors: directors.filter(d => d.name.trim() !== ""),
-        authorised_purchase_persons: authorisedPurchasePersons.filter(p => p.name.trim() !== ""),
-        suppliers: suppliers.filter(s => s.name.trim() !== ""),
-        bank_details: bankDetails.filter(b => b.bankName.trim() !== ""),
+        notes: null, // Add notes field as expected by API
+        directors: directors
+          .filter(d => d.name.trim() !== "")
+          .map(d => ({
+            name: d.name,
+            id_passport_number: d.idPassportNumber, // Transform field name
+            pin: d.pin || null,
+            phone_number: d.phoneNumber || null, // Transform field name
+          })),
+        authorised_purchase_persons: authorisedPurchasePersons
+          .filter(p => p.name.trim() !== "")
+          .map(p => ({
+            name: p.name,
+            phone_number: p.phoneNumber || null, // Transform field name
+          })),
+        suppliers: suppliers
+          .filter(s => s.name.trim() !== "")
+          .map(s => ({
+            name: s.name,
+            contact_person_name: s.contactPersonName || null, // Transform field name
+            phone_number: s.phoneNumber || null, // Transform field name
+            credit_limit: s.creditLimit || null, // Transform field name
+          })),
+        bank_details: bankDetails
+          .filter(b => b.bankName.trim() !== "")
+          .map(b => ({
+            bank_name: b.bankName, // Transform field name
+            branch: b.branch || null,
+            account_number: b.accountNumber || null, // Transform field name
+          })),
+      };
+      
+      // Import and call the actual createCustomerAccount function
+      const { createCustomerAccount: apiCreateCustomerAccount } = await import("@/lib/customer-accounts");
+      const result = await apiCreateCustomerAccount(accountData);
+      
+      toast({
+        title: "Customer Account Created",
+        description: `Credit account created successfully for customer. Account ID: ${result.id}`,
       });
       
-      // In a real implementation, you would make an API call here
-      // await apiCall("/api/customer-accounts", "POST", accountData);
-    } catch (error) {
-      console.error("Failed to create customer account:", error);
-      throw new Error("Failed to create customer account");
+      return result;
+    } catch (error: any) {
+      toast({
+        title: "Account Creation Error",
+        description: error.message || "Failed to create customer account",
+        variant: "destructive",
+      });
+      
+      throw new Error(`Failed to create customer account: ${error.message || "Unknown error"}`);
     }
   };
 
@@ -593,7 +662,14 @@ export function CreateCustomerModal({
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="paymentMethod">Payment Method</Label>
-                <Select value={paymentMethod} onValueChange={setPaymentMethod} disabled={isSubmitting || authLoading}>
+                <Select 
+                  value={paymentMethod} 
+                  onValueChange={(value) => {
+                    setPaymentMethod(value);
+                    paymentMethodRef.current = value;
+                  }} 
+                  disabled={isSubmitting || authLoading}
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select payment method" />
                   </SelectTrigger>
@@ -602,6 +678,10 @@ export function CreateCustomerModal({
                     <SelectItem value="credit">Credit</SelectItem>
                   </SelectContent>
                 </Select>
+                <p className="text-sm text-gray-600">Current selection: <strong>{paymentMethod}</strong></p>
+                {paymentMethod === "credit" && (
+                  <p className="text-sm text-green-600">✓ Credit selected - credit account fields should be visible below</p>
+                )}
               </div>
               
               {paymentMethod === "credit" && (
