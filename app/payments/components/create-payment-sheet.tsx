@@ -9,7 +9,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
-import { createPayment, getCustomers, getOrders, PaymentCustomer, PaymentOrder } from "@/lib/payments"
+import { createPayment, getOrders, PaymentOrder } from "@/lib/payments"
+import { getCustomers, Customer } from "@/lib/customers"
 import { Loader2 } from "lucide-react"
 
 interface CreatePaymentSheetProps {
@@ -31,7 +32,7 @@ export function CreatePaymentSheet({ isOpen, onOpenChange, onPaymentCreated }: C
     currency: "KES",
   })
 
-  const [customers, setCustomers] = useState<PaymentCustomer[]>([])
+  const [customers, setCustomers] = useState<Customer[]>([])
   const [orders, setOrders] = useState<PaymentOrder[]>([])
   const [loadingCustomers, setLoadingCustomers] = useState(false)
   const [loadingOrders, setLoadingOrders] = useState(false)
@@ -40,6 +41,7 @@ export function CreatePaymentSheet({ isOpen, onOpenChange, onPaymentCreated }: C
   // Load customers and orders when the sheet is opened
   useEffect(() => {
     if (isOpen) {
+      console.log('Payment sheet opened, fetching customers and orders...')
       fetchCustomers()
       fetchOrders()
     }
@@ -58,13 +60,17 @@ export function CreatePaymentSheet({ isOpen, onOpenChange, onPaymentCreated }: C
     setLoadingCustomers(true)
     try {
       const data = await getCustomers()
-      setCustomers(data)
-    } catch (error) {
+      console.log('Fetched customers for payments:', data)
+      setCustomers(data || [])
+    } catch (error: any) {
+      console.error('Error fetching customers for payments:', error)
       toast({
         title: "Error",
-        description: "Failed to load customers. Please try again.",
+        description: `Failed to load customers: ${error.message || 'Please try again.'}`,
         variant: "destructive",
       })
+      // Set empty array on error to prevent undefined issues
+      setCustomers([])
     } finally {
       setLoadingCustomers(false)
     }
@@ -74,13 +80,17 @@ export function CreatePaymentSheet({ isOpen, onOpenChange, onPaymentCreated }: C
     setLoadingOrders(true)
     try {
       const data = await getOrders()
-      setOrders(data)
-    } catch (error) {
+      console.log('Fetched orders for payments:', data)
+      setOrders(data || [])
+    } catch (error: any) {
+      console.error('Error fetching orders for payments:', error)
       toast({
         title: "Error",
-        description: "Failed to load orders. Please try again.",
+        description: `Failed to load orders: ${error.message || 'Please try again.'}`,
         variant: "destructive",
       })
+      // Set empty array on error to prevent undefined issues
+      setOrders([])
     } finally {
       setLoadingOrders(false)
     }
@@ -160,8 +170,9 @@ export function CreatePaymentSheet({ isOpen, onOpenChange, onPaymentCreated }: C
             <Select
               value={formData.customer_id}
               onValueChange={(value) => handleSelectChange("customer_id", value)}
-              onOpenChange={() => {
-                if (customers.length === 0) {
+              onOpenChange={(open) => {
+                if (open && customers.length === 0 && !loadingCustomers) {
+                  console.log('Customer select opened, fetching customers...')
                   fetchCustomers()
                 }
                 setCustomerSearch("");
@@ -196,7 +207,7 @@ export function CreatePaymentSheet({ isOpen, onOpenChange, onPaymentCreated }: C
                     })
                     .map((customer) => (
                       <SelectItem key={customer.id} value={customer.id}>
-                        {customer.name} {customer.phone ? `(${customer.phone})` : ""} {customer.email ? `(${customer.email})` : ""}
+                        {customer.name} {customer.phone ? `(${customer.phone})` : ""} {customer.email ? `- ${customer.email}` : ""}
                       </SelectItem>
                     ))
                 ) : (
@@ -213,8 +224,9 @@ export function CreatePaymentSheet({ isOpen, onOpenChange, onPaymentCreated }: C
             <Select
               value={formData.order_id}
               onValueChange={(value) => handleSelectChange("order_id", value)}
-              onOpenChange={() => {
-                if (orders.length === 0) {
+              onOpenChange={(open) => {
+                if (open && orders.length === 0 && !loadingOrders) {
+                  console.log('Orders select opened, fetching orders...')
                   fetchOrders()
                 }
               }}
