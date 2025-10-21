@@ -21,6 +21,19 @@ import { Product, ProductVariant, getProducts } from "@/lib/products"
 import { getCustomers, Customer as LibCustomer } from "@/lib/customers"
 import { OrderDetail } from "@/lib/orders"
 
+const Couriers = [
+  { id: 1, name: 'DHL' },
+  { id: 2, name: 'FedEx' },
+  { id: 3, name: 'UPS' },
+  { id: 4, name: 'Aramex' },
+  { id: 5, name: 'G4S Courier' },
+  { id: 6, name: 'EMS Kenya' },
+  { id: 7, name: 'Sendy' },
+  { id: 8, name: 'Ufanisi Courier' },
+  { id: 9, name: 'Codirect Courier' },
+  { id: 10, name: 'Smart Box Courier' }
+];
+
 type Customer = LibCustomer
 
 type OrderItem = {
@@ -65,6 +78,7 @@ export function EditOrderModal({ order, open, onOpenChange, onOrderUpdated }: Ed
   const [newCustomerName, setNewCustomerName] = useState("")
   const [newCustomerEmail, setNewCustomerEmail] = useState("")
   const [newCustomerPhone, setNewCustomerPhone] = useState("")
+  const [newCustomerCourier, setNewCustomerCourier] = useState("")
   const [newCustomerAddress, setNewCustomerAddress] = useState("")
 
   // Order specific fields
@@ -516,6 +530,22 @@ export function EditOrderModal({ order, open, onOpenChange, onOrderUpdated }: Ed
                       value={newCustomerAddress}
                       onChange={(e) => setNewCustomerAddress(e.target.value)}
                     />
+                  </div>
+
+                  <div className="grid gap-2">
+                    <Label htmlFor="courier">Courier</Label>
+                    <Select value={newCustomerCourier} onValueChange={setNewCustomerCourier}>
+                      <SelectTrigger className="w-[180px] capitalize" id="courier">
+                        <SelectValue placeholder="--- Select Courier ---" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {Couriers.map((c) => (
+                          <SelectItem key={c.id} value={c.name}>
+                            {c.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                   <Button className="mt-2 w-full" onClick={handleCreateNewCustomer}>
                     Create Customer

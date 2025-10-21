@@ -14,10 +14,12 @@ import { Loader2, Package, Plus, RefreshCw, Search, ChevronLeft, ChevronRight } 
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { PermissionGuard } from "@/components/PermissionGuard";
+import { MdDoubleArrow } from "react-icons/md";
 
 export default function DispatchPage() {
   const [dispatches, setDispatches] = useState<Dispatch[]>([]);
   const [selectedDispatch, setSelectedDispatch] = useState<Dispatch | null>(null);
+   const [selectedDispatchApprove, setSelectedDispatchApprove] = useState<Dispatch | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
@@ -78,6 +80,11 @@ export default function DispatchPage() {
   };
 
   const handleCreateDispatch = () => {
+    setSelectedDispatch(null);
+    setModalOpen(true);
+  };
+
+  const handleApproveDispatch = () => {
     setSelectedDispatch(null);
     setModalOpen(true);
   };
@@ -291,6 +298,14 @@ export default function DispatchPage() {
               <Plus className="h-4 w-4" />
               Create Dispatch
             </Button>
+            <Button
+              onClick={handleApproveDispatch}
+              className="flex items-center gap-2 bg-[#00e388] hover:bg-[#b1e300]/90 text-white min-w-[160px] font-medium"
+            >
+              <MdDoubleArrow className="h-4 w-4" />
+              Approve
+              <span className="text-red-500 font-bold text-lg">4</span>
+            </Button>
           </div>
         </div>
 
@@ -355,6 +370,15 @@ export default function DispatchPage() {
         </div>
 
         {/* Modal */}
+        <DispatchModal 
+          open={modalOpen} 
+          onOpenChange={setModalOpen} 
+          dispatch={selectedDispatch} 
+          onClose={handleCloseModal}
+          onRefresh={handleRefresh}
+        />
+
+         {/* Modal */}
         <DispatchModal 
           open={modalOpen} 
           onOpenChange={setModalOpen} 

@@ -17,6 +17,7 @@ import {
 import { cn, toSentenceCase } from "@/lib/utils";
 import { format } from "date-fns";
 import { Dispatch } from "@/lib/dispatch";
+import Print from "./Print";
 
 interface DispatchTableProps {
   dispatches: Dispatch[];
@@ -93,6 +94,15 @@ export function DispatchTable({
     return dispatch.dispatch_items?.reduce((total, item) => total + (item.returned_quantity || 0), 0) || 0;
   };
 
+    //  approval 
+  const [approved,setApproved] = useState(true);
+  const [print,setPrint] = useState(true);
+  const [view,setView] = useState(false);
+
+  const viewOnce = () => {
+    setView(true);
+  }
+
   return (
     <>
       <div className="rounded-md border bg-white">
@@ -108,6 +118,13 @@ export function DispatchTable({
               <TableHead className="font-semibold">Status</TableHead>
               <TableHead className="font-semibold">Acknowledged By</TableHead>
               <TableHead className="font-semibold">Created</TableHead>
+
+              {/* approve */}
+              {approved ? <TableHead className="text-right font-semibold text-red-600">Approve</TableHead>:""}
+
+              {/* print */}
+              {print ? <TableHead className="text-right font-semibold text-green-400">Print</TableHead>:""}
+
               <TableHead className="text-right font-semibold">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -138,7 +155,7 @@ export function DispatchTable({
                   <TableRow 
                     key={dispatch.id} 
                     className="hover:bg-[#E30040]/5 transition-colors duration-200 cursor-pointer" 
-                    onClick={() => onViewDispatch(dispatch)}
+                    // onClick={() => onViewDispatch(dispatch)}
                   >
                     <TableCell className="font-medium">{dispatch.dispatch_number}</TableCell>
                     <TableCell>{dispatch.from_store?.name || "Unknown Store"}</TableCell>
@@ -192,6 +209,34 @@ export function DispatchTable({
                         </div>
                       </div>
                     </TableCell>
+
+                    {/* appprove  */}
+                    {approved ? 
+                    <TableCell>
+                      <button className="text-sm text-green-400"
+                      name="approval"
+                      // value={approval}
+                      //  onclick = {handleApproval}
+                      >
+                        Approve
+                      </button>
+                    </TableCell>: ''}
+
+                     {/* appprove  */}
+                    {print ? 
+                    <TableCell>
+                      <button className="text-sm text-green-400"
+                      name="approval"
+                      // value={approval}
+                      //  onclick = {handleApproval}
+                      onClick={viewOnce}
+                      >
+                        Print
+                      </button>
+                      {view && <Print setView={setView} />}
+                    </TableCell>: ''}
+
+
                     <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
                       <ActionsDropdown
                         dispatch={dispatch}

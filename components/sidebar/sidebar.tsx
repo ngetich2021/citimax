@@ -33,6 +33,7 @@ import {
   Wrench,
   LogOut,
   Clock,
+  Banknote,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -112,6 +113,7 @@ function Sidebar() {
     { name: "Finance", href: "/finance", icon: Calculator, permission: "can_view_finance_menu" },
     { name: "HR & Payroll", href: "/hr", icon: UserCheck, permission: "can_view_employees_menu" },
     { name: "POS", href: "/POS", icon: Store, permission: "can_view_pos_menu" },
+    { name: "Petty Cash", href: "/petty_cash", icon: Banknote, permission: "can_view_pos_menu" },
     // { name: "Chat", href: "/chat", icon: MessageSquare, permission: "can_view_chat_menu" },
     { name: "Users", href: "/users", icon: UserCheck, permission: "can_manage_users_and_roles" },
     // { name: "Reports", href: "/reports", icon: LineChart, permission: "can_view_reports_menu" },
